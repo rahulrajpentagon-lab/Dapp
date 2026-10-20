@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your profile — Aurelia</title>
+  <meta name="description" content="Multi-step Aurelia profile setup. Email codes, verification, and payout details in this flow are browser-only demos.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/aurelia.css">
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem("aurelia_demo_v1")||"{}");var t=s.theme||"light";if(t==="system"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span><span class="brand-name">Aurelia</span></a>
+    <div class="site-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><i class="bi bi-moon-stars"></i></button>
+      <a class="btn btn-ghost" href="login.html">Log in</a>
+    </div>
+  </header>
+  <main id="main" class="wizard-shell">
+    <div id="wizard-app">
+      <ol class="wizard-steps px-0" id="wizard-steps" aria-label="Profile steps"></ol>
+      <div class="wizard-bar" aria-hidden="true"><span id="wizard-bar" style="width:12%"></span></div>
+      <p id="wizard-label" class="muted"></p>
+      <p class="field-error" id="step-error" role="alert"></p>
+
+      <form id="wizard-form" novalidate>
+        <section class="surface wizard-panel" data-step="basic">
+          <p class="eyebrow">Step 1</p>
+          <h1>Basic information</h1>
+          <p class="demo-note">Aurelia is for adults 18+. The email code below is a demo and is not sent to an inbox.</p>
+          <div class="row g-3 mt-1">
+            <div class="col-md-8">
+              <label class="form-label" for="email">Email address</label>
+              <input class="form-control" id="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+              <button class="btn btn-plum w-100" type="button" id="send-code">Send verification code</button>
+            </div>
+            <div class="col-12" id="otp-box" hidden>
+              <label class="form-label">Email verification code</label>
+              <div class="otp-row" id="reg-otp">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+              </div>
+              <p class="help">Demo code: <strong>482913</strong>. <button class="btn btn-ghost btn-sm" type="button" id="resend-code" disabled>Resend in <span id="resend-count">30</span>s</button></p>
+              <p id="email-state" class="help"></p>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="phone-code">Country code</label>
+              <select class="form-select" id="phone-code"></select>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label" for="phone">Phone number</label>
+              <input class="form-control" id="phone" inputmode="tel" autocomplete="tel" placeholder="9876543210">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="dob">Date of birth</label>
+              <input class="form-control" id="dob" type="date" autocomplete="bday" required>
+            </div>
+          </div>
+          <fieldset class="mt-4">
+            <legend class="form-label">Gender</legend>
+            <div class="choice-grid" id="gender-choices">
+              <label class="choice-card"><input type="radio" name="gender" value="Woman"><span><i class="bi bi-person"></i> Woman</span></label>
+              <label class="choice-card"><input type="radio" name="gender" value="Man"><span><i class="bi bi-person"></i> Man</span></label>
+            </div>
+            <p class="help mt-2" id="gender-earn-note">The earning program step is included only when you select Woman.</p>
+          </fieldset>
+        </section>
+
+        <section class="surface wizard-panel" data-step="earning" hidden>
+          <p class="eyebrow">Optional</p>
+          <h1>Earning program</h1>
+          <p>This step is shown because you selected Woman. Joining is optional. The amounts later in the flow are examples, not pay.</p>
+          <label class="choice-card mb-3"><input type="checkbox" id="join-earn"><span><strong>Join the earning program</strong><br><span class="help">Shows payout fields for this demo only.</span></span></label>
+          <div id="payout-fields" hidden>
+            <div class="demo-note mb-3">Use fictional details. Do not enter a real bank account. Example shape: Aurelia Demo Bank, account 000011112222, IFSC DEMO0001234.</div>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="legal-name">Legal full name</label><input class="form-control" id="legal-name" autocomplete="name"></div>
+              <div class="col-md-6"><label class="form-label" for="bank-name">Bank name</label><input class="form-control" id="bank-name" placeholder="Aurelia Demo Bank"></div>
+              <div class="col-md-6"><label class="form-label" for="account-number">Account number</label><input class="form-control" id="account-number" inputmode="numeric" placeholder="000011112222"></div>
+              <div class="col-md-6"><label class="form-label" for="ifsc">IFSC code</label><input class="form-control" id="ifsc" placeholder="DEMO0001234" maxlength="11"></div>
+            </div>
+            <p class="help mt-3">Payout details stay in this browser. A live product would encrypt them and verify the account before any transfer.</p>
+          </div>
+          <button class="btn btn-ghost mt-3" type="button" id="skip-earn">Skip for now</button>
+        </section>
+
+        <section class="surface wizard-panel" data-step="profile" hidden>
+          <p class="eyebrow">Public profile</p>
+          <h1>How you appear</h1>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="display-name">Display name / nickname</label>
+              <input class="form-control" id="display-name" maxlength="24">
+              <div class="char-count"><span id="name-count">0</span>/24</div>
+            </div>
+            <div class="col-md-3"><label class="form-label" for="country">Country</label><select class="form-select" id="country"></select></div>
+            <div class="col-md-3"><label class="form-label" for="city">City</label><select class="form-select" id="city"></select></div>
+            <div class="col-12">
+              <span class="form-label">Languages spoken</span>
+              <div class="chip-grid" id="lang-chips"></div>
+            </div>
+            <div class="col-md-6"><label class="form-label" for="education">Education / qualification</label>
+              <select class="form-select" id="education">
+                <option value="">Select</option>
+                <option>High school</option><option>Bachelor's</option><option>Master's</option><option>Doctorate</option><option>Trade / vocational</option><option>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <span class="form-label">Occupation</span>
+              <div class="choice-grid" id="job-choices">
+                <label class="choice-card"><input type="radio" name="occupation" value="Student"> Student</label>
+                <label class="choice-card"><input type="radio" name="occupation" value="Working professional"> Working professional</label>
+                <label class="choice-card"><input type="radio" name="occupation" value="Business owner"> Business owner</label>
+                <label class="choice-card"><input type="radio" name="occupation" value="Freelancer"> Freelancer</label>
+                <label class="choice-card"><input type="radio" name="occupation" value="Other"> Other</label>
+              </div>
+            </div>
+            <div class="col-md-6" id="marital-wrap" hidden>
+              <label class="form-label" for="marital">Marital status</label>
+              <select class="form-select" id="marital">
+                <option value="">Select</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Divorced</option>
+                <option>Widowed</option>
+                <option>Separated</option>
+              </select>
+              <p class="help">Shown on your public profile because you selected Woman.</p>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="bio">Short bio</label>
+              <textarea class="form-control" id="bio" maxlength="400" placeholder="A few honest sentences. Skip phone numbers and addresses."></textarea>
+              <div class="char-count"><span id="bio-count">0</span>/400</div>
+            </div>
+            <div class="col-12">
+              <span class="form-label">Interests and hobbies</span>
+              <div class="chip-grid" id="interest-chips"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="surface wizard-panel" data-step="preferences" hidden>
+          <p class="eyebrow">Partner preferences</p>
+          <h1>Who you would like to meet</h1>
+          <label class="form-label" for="age-min">Preferred age range <span id="age-label">24–36</span></label>
+          <div class="range-duo">
+            <input type="range" id="age-min" min="18" max="70" value="24">
+            <input type="range" id="age-max" min="18" max="70" value="36" aria-label="Maximum age">
+          </div>
+          <label class="form-label mt-3" for="distance">Preferred distance <span id="distance-label">50 km</span></label>
+          <input type="range" id="distance" min="2" max="500" value="50">
+          <p class="help">Distance is a preference only. Profiles still show a city, not a street.</p>
+          <span class="form-label">Country preference</span>
+          <div class="chip-grid mb-3" id="pref-country-chips"></div>
+          <span class="form-label">Language preference</span>
+          <div class="chip-grid mb-3" id="pref-lang-chips"></div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="pref-education">Education preference</label>
+              <select class="form-select" id="pref-education">
+                <option>Any</option><option>High school</option><option>Bachelor's</option><option>Master's</option><option>Doctorate</option><option>Trade / vocational</option>
+              </select>
+            </div>
+          </div>
+          <span class="form-label mt-3">Occupation preference</span>
+          <div class="chip-grid mb-3" id="occ-pref-chips"></div>
+          <span class="form-label">Preferred connection type</span>
+          <div class="choice-grid" id="connection-choices">
+            <label class="choice-card"><input type="radio" name="connection" value="Dating"><span><i class="bi bi-heart"></i> Dating</span></label>
+            <label class="choice-card"><input type="radio" name="connection" value="Friendship"><span><i class="bi bi-people"></i> Friendship</span></label>
+            <label class="choice-card"><input type="radio" name="connection" value="Meaningful relationship"><span><i class="bi bi-stars"></i> Meaningful relationship</span></label>
+            <label class="choice-card"><input type="radio" name="connection" value="Open to connections"><span><i class="bi bi-circle"></i> Open to connections</span></label>
+          </div>
+        </section>
+
+        <section class="surface wizard-panel" data-step="communication" hidden>
+          <p class="eyebrow">Communication</p>
+          <h1>How you like to talk</h1>
+          <div class="surface pad mb-3" style="box-shadow:none">
+            <h2 class="h5">Example display settings</h2>
+            <p class="help">These amounts are configurable examples, not guaranteed income and not exchange-rate conversions.</p>
+            <div class="row g-3">
+              <div class="col-md-4"><label class="form-label" for="currency">Currency</label>
+                <select class="form-select" id="currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select>
+              </div>
+              <div class="col-md-4"><label class="form-label" for="rate-unit">Unit</label>
+                <select class="form-select" id="rate-unit"><option value="month">per month</option><option value="week">per week</option><option value="session">per session</option></select>
+              </div>
+            </div>
+          </div>
+          <div class="card-grid three">
+            <article class="surface pad">
+              <i class="bi bi-chat-heart"></i>
+              <h2 class="h5">Text chat</h2>
+              <p>Written messages you can answer when you have a moment.</p>
+              <label class="form-label" for="rate-chat">Illustrative rate</label>
+              <input class="form-control" id="rate-chat" type="number" min="0" step="100" value="10000">
+              <p class="help" id="phrase-chat"></p>
+              <label class="choice-card"><input type="checkbox" id="willing-chat" checked><span>Willing to chat</span></label>
+            </article>
+            <article class="surface pad">
+              <i class="bi bi-telephone"></i>
+              <h2 class="h5">Voice calls</h2>
+              <p>Audio only, with mute and end controls in the call preview.</p>
+              <label class="form-label" for="rate-voice">Illustrative rate</label>
+              <input class="form-control" id="rate-voice" type="number" min="0" step="100" value="20000">
+              <p class="help" id="phrase-voice"></p>
+              <label class="choice-card"><input type="checkbox" id="willing-voice"><span>Available for voice calls</span></label>
+            </article>
+            <article class="surface pad">
+              <i class="bi bi-camera-video"></i>
+              <h2 class="h5">Video calls</h2>
+              <p>Camera preview with an optional face-mask demonstration.</p>
+              <label class="form-label" for="rate-video">Illustrative rate</label>
+              <input class="form-control" id="rate-video" type="number" min="0" step="100" value="50000">
+              <p class="help" id="phrase-video"></p>
+              <label class="choice-card"><input type="checkbox" id="willing-video"><span>Available for video calls</span></label>
+            </article>
+          </div>
+        </section>
+
+        <section class="surface wizard-panel" data-step="photos" hidden>
+          <p class="eyebrow">Photos</p>
+          <h1>Photo upload and privacy preview</h1>
+          <p class="demo-note">Your public profile displays the masked preview. Original photos are private and are not shown publicly. The mask is a CSS gradient mockup, not real image processing.</p>
+          <div class="d-flex gap-2 flex-wrap mb-3">
+            <button class="btn btn-soft" type="button" id="use-samples">Use sample portraits</button>
+            <label class="choice-card mb-0"><input type="checkbox" id="mask-toggle" checked><span>Show public mask</span></label>
+          </div>
+          <div class="photo-compare" id="photo-compare">
+            <figure>
+              <figcaption><strong>Private original photo</strong></figcaption>
+              <div class="frame"><img id="original-preview" alt="Private original preview" src="assets/img/placeholder.svg"></div>
+            </figure>
+            <figure>
+              <figcaption><strong>Public masked preview</strong></figcaption>
+              <div class="frame mask-frame"><img id="masked-preview" alt="Public masked preview" src="assets/img/placeholder.svg"><div class="mask-overlay" id="mask-layer"></div></div>
+            </figure>
+          </div>
+          <div class="upload-grid mt-3" id="upload-grid"></div>
+        </section>
+
+        <section class="surface wizard-panel" data-step="selfie" hidden>
+          <p class="eyebrow">Verification</p>
+          <h1>Selfie verification</h1>
+          <p class="demo-note">This frontend demo does not perform genuine identity verification. The camera stays on your device unless you grant permission, and nothing is uploaded.</p>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="camera-box" id="camera-box">
+                <div id="camera-idle" class="d-grid h-100 text-white text-center p-4" style="place-items:center">
+                  <div>
+                    <i class="bi bi-camera" style="font-size:3rem"></i>
+                    <p>Camera permission is used only to show a local preview.</p>
+                  </div>
+                </div>
+                <video id="selfie-video" autoplay playsinline hidden></video>
+                <img id="selfie-still" alt="Captured selfie preview" hidden>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <p>Status: <strong id="selfie-status">Not started</strong></p>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-coral" type="button" id="start-selfie">Start selfie verification</button>
+                <button class="btn btn-ghost" type="button" id="capture-selfie" hidden>Capture</button>
+                <button class="btn btn-ghost" type="button" id="retake-selfie" hidden>Retake</button>
+                <button class="btn btn-plum" type="button" id="submit-selfie" hidden>Submit demo</button>
+              </div>
+              <p class="help mt-3">After submit, the status becomes “Pending review”. Use the demo controls to preview other labels.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-soft" type="button" data-sim-status="Pending review">Simulate pending</button>
+                <button class="btn btn-soft" type="button" data-sim-status="Verified">Simulate verified</button>
+                <button class="btn btn-soft" type="button" data-sim-status="Action required">Simulate action required</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="surface wizard-panel" data-step="review" hidden>
+          <p class="eyebrow">Review</p>
+          <h1>Review and complete</h1>
+          <div id="review-mount"></div>
+          <label class="choice-card mt-3"><input type="checkbox" id="accept-terms"><span>I agree to the sample <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy</a> notes, and I confirm I am 18 or older.</span></label>
+          <p class="help">Your public profile will show the masked preview. Original photos, email, phone, and payout details stay off that view in this design.</p>
+          <button class="btn btn-coral mt-2" type="button" id="complete-profile">Complete Profile</button>
+        </section>
+
+        <div class="wizard-nav">
+          <button class="btn btn-ghost" type="button" id="wiz-back">Back</button>
+          <button class="btn btn-coral" type="button" id="wiz-next">Continue</button>
+        </div>
+      </form>
+    </div>
+    <section id="success" class="surface success-screen" hidden>
+      <div class="check" aria-hidden="true"><i class="bi bi-check-lg"></i></div>
+      <h1>Profile complete</h1>
+      <p>Your demo profile is saved in this browser. You can edit every section from Settings.</p>
+      <a class="btn btn-coral" href="dashboard.html">Enter Aurelia</a>
+    </section>
+  </main>
+  <div id="toasts" class="toast-stack" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/wizard.js"></script>
+</body>
+</html>
