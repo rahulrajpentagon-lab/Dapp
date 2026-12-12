@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /app/
+Disallow: /storage/
+Disallow: /sanctum/
+
+Sitemap: https://ixoya.com/sitemap.xml

@@ -1,0 +1,647 @@
+{
+  "child-safety": {
+    "title": "Child Safety Standards",
+    "summary": "Ixoya prohibits child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM). Ixoya is available only to adults aged 18 and older.",
+    "updated": "2 December 2026",
+    "sections": [
+      {
+        "title": "Adults only",
+        "paragraphs": [
+          "You must be at least 18 to register or use Ixoya. Enter your real date of birth. Do not impersonate a minor, help a minor create an account, or share access with a minor. We restrict accounts when we have reason to believe a person may be underage."
+        ]
+      },
+      {
+        "title": "Prohibited conduct and material",
+        "paragraphs": [
+          "Ixoya prohibits grooming, sexual solicitation of children, sextortion, trafficking, and any other form of child sexual abuse or exploitation. Creating, uploading, requesting, trading, linking to, or distributing CSAM is prohibited, including in private messages and on profiles. These rules apply to text, images, audio, video, and digitally created or altered material."
+        ]
+      },
+      {
+        "title": "Report a concern",
+        "paragraphs": [
+          "Use Report in the profile or chat tools and choose Suspected underage user, Child grooming, Child sexual abuse and exploitation, or Inappropriate content. You can also use the existing Block tool to stop contact. Include a username or profile link, where the incident happened, and when it occurred. Do not attach, download, forward, or request suspected CSAM.",
+          "Ixoya’s designated child safety contact is info@ixoya.com. Anyone can email this address with the subject Child safety report, including people without an Ixoya account. If a child is in immediate danger, contact local emergency services or police first."
+        ],
+        "links": {
+          "mailto:info@ixoya.com?subject=Child%20safety%20report": "Email the child safety contact"
+        }
+      },
+      {
+        "title": "Review, enforcement, and reporting to authorities",
+        "paragraphs": [
+          "Ixoya prioritizes reports about possible child exploitation and underage users. Authorized staff investigate, restrict access to reported material, and may suspend or permanently restrict accounts. We preserve evidence securely where legally appropriate and restrict access to staff who need it for the case.",
+          "Ixoya follows applicable child safety laws and reports confirmed CSAM to the relevant child protection reporting authority. In India this may include the local police or Special Juvenile Police Unit and the National Cyber Crime Reporting Portal. Where applicable, Ixoya reports to the National Center for Missing & Exploited Children or the relevant regional authority and cooperates with lawful requests."
+        ],
+        "links": {
+          "https://cybercrime.gov.in/": "India National Cyber Crime Reporting Portal",
+          "https://www.missingkids.org/gethelpnow/cybertipline": "NCMEC CyberTipline"
+        }
+      }
+    ]
+  },
+  "about": {
+    "title": "About Us",
+    "summary": "Ixoya is an adult friendship and matchmaking platform with paid messaging, audio and video conversations and a communicator revenue-sharing system.",
+    "sections": [
+      {
+        "title": "Who operates Ixoya",
+        "paragraphs": [
+          "Ixoya.com and the Ixoya app are operated under the business name NV Developers. Rahul is the business and grievance contact. Our business correspondence address is Ixoya, ixoya building, Vennala High School Rd, Arakkakadavu, Vennala, Kochi, Kerala 682028, India.",
+          "Ixoya connects adults aged 18 and over who are looking for friendship, social conversation or a potential relationship or marriage match. It provides online discovery and communication tools. A relationship, marriage, response or successful match is never guaranteed."
+        ],
+        "links": {
+          "/contact": "Contact the operator"
+        }
+      },
+      {
+        "title": "Our paid conversation model",
+        "paragraphs": [
+          "Members can discover profiles and use text, photo messages, audio calls and video calls where available. Under the current model, male members recharge their wallets and pay for chargeable messages and connected calls. Women members do not spend wallet credits and can earn a share of eligible paid interactions as communicators.",
+          "This means that a person you talk to may have a financial incentive to continue a paid conversation. Communicator earnings are part of the business model, not a reward for creating a match or a promise of romantic interest. Ixoya retains a commission. The current rates and revenue split are published on the pricing and earnings pages."
+        ],
+        "links": {
+          "/pricing": "Current pricing",
+          "/earnings": "Communicator earnings and withdrawals"
+        }
+      },
+      {
+        "title": "What verification means",
+        "paragraphs": [
+          "Ixoya includes profile, photo-privacy and live-media verification features. Verification can involve a snapshot, video and automated face-related checks. It is a limited account check, not a guarantee of identity, legal age, marital status, intentions, background or safety.",
+          "Member photos and statements should be assessed with care. Marketing illustrations are not proof of active members, successful relationships or earnings. Use the report and block tools and follow the safety guidelines."
+        ]
+      },
+      {
+        "title": "What payments buy",
+        "paragraphs": [
+          "A wallet recharge adds balance for in-platform conversations. It does not buy another person's affection, consent, availability or an offline meeting. Communicator withdrawals are a separate payment of recorded eligible earnings; customers cannot withdraw their wallet balance as cash.",
+          "Ixoya does not permit pornography, sexual services, escort arrangements, exploitation, scams or illegal transactions. These restrictions do not change the platform's actual friendship, matchmaking and paid-conversation category."
+        ],
+        "links": {
+          "/payment": "Payment Policy",
+          "/refund": "Refund & Cancellation Policy",
+          "/safety": "Safety Guidelines"
+        }
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact Us",
+    "summary": "Contact NV Developers, the operator of Ixoya, for account help, payment issues, refunds, privacy requests and safety complaints.",
+    "sections": [
+      {
+        "title": "Customer support",
+        "paragraphs": [
+          "Email info@ixoya.com. If you can sign in, you can also open a ticket from Profile â†’ Contact Support or My Support Tickets. Keep your ticket reference to follow the status and replies. You do not need an account to email us.",
+          "Write from your registered email when possible. Tell us the issue and the outcome you are requesting. For a payment concern, include the order/payment ID, amount, date, payment method and a redacted receipt. Never send a password, OTP, card CVV, full card number or bank login credentials."
+        ],
+        "links": {
+          "/app/support": "Open member support",
+          "/refund": "Requesting a refund"
+        }
+      },
+      {
+        "title": "Business correspondence",
+        "paragraphs": [
+          "Operator: NV Developers. Business contact: Rahul. Address: Ixoya, ixoya building, Vennala High School Rd, Arakkakadavu, Vennala, Kochi, Kerala 682028, India.",
+          "The address is for business correspondence; it is not a promise of walk-in customer service. Please email before visiting. No business registration number, GST registration or regulatory authorisation is claimed on this page unless separately provided and verified."
+        ]
+      },
+      {
+        "title": "Escalation and response times",
+        "paragraphs": [
+          "For an unresolved complaint, email info@ixoya.com with the subject Grievance â€“ your ticket reference, addressed to Rahul, the grievance contact. Explain the previous response and the resolution you seek.",
+          "Email and ticket submission can be made at any time. A 24-hour staffed helpline or guaranteed response period is not currently advertised. If your issue requires a refund or withdrawal review, ask support to confirm the expected decision and processing dates. Mandatory legal complaint timelines continue to apply."
+        ],
+        "links": {
+          "/grievance": "Grievance escalation",
+          "/delete-account": "Account deletion instructions"
+        }
+      },
+      {
+        "title": "Urgent safety concerns",
+        "paragraphs": [
+          "Use report and block in the app and email the relevant profile or conversation details to support. Preserve evidence without publishing private information. For immediate danger, contact local emergency services; Ixoya support is not an emergency response service."
+        ]
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Pricing & Wallet Recharge",
+    "summary": "Public recharge prices, message and call charges, communicator revenue share and the withdrawal minimum, drawn from Ixoya's billing settings.",
+    "sections": [
+      {
+        "title": "What you pay for",
+        "paragraphs": [
+          "Recharge your Ixoya wallet to use eligible text messages, photo messages and connected audio/video conversations. The selected balance is added after payment verification. A recharge does not subscribe you to unlimited use or guarantee that another member will respond.",
+          "Male members pay the applicable conversation charges under the current model. Women members do not spend wallet credits and can earn a share of eligible paid conversations. The current figures appear below; check them before recharging your wallet or using a paid feature."
+        ]
+      },
+      {
+        "title": "How usage is measured",
+        "paragraphs": [
+          "Text and photo messages have separate credit charges. Audio and video charges are calculated per second of recorded connected duration, with ledger rounding and periodic billing ticks. A displayed per-minute amount is an equivalent comparison. The app may require a starting balance to connect a call.",
+          "Stop the call when you no longer wish to continue. Ending a call does not reverse charges for connected time already provided. For a duplicated charge, failed service or a disputed duration, contact support for a ledger review."
+        ],
+        "links": {
+          "/refund": "Refund and billing-error conditions"
+        }
+      },
+      {
+        "title": "Price changes, taxes and availability",
+        "paragraphs": [
+          "Prices, enabled services and the revenue share can be changed in the billing settings. This page reads the same settings used by the service. Recharge pack prices can differ from a simple credit-value calculation; use the exact credit quantity and price shown for the selected pack.",
+          "The checkout total is the amount payable. Any additional mandatory charge or applicable tax must be disclosed before payment. This page does not assert GST registration or show an invented GST amount. Ask support for a receipt or an applicable tax invoice. A disabled service is not a promise of availability.",
+          "Customer wallet credits are not transferable to another member, a bank account or another merchant. Communicator earnings and withdrawals follow separate rules."
+        ],
+        "links": {
+          "/payment": "Payment and digital delivery",
+          "/earnings": "Earnings, commission and withdrawals"
+        }
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms & Conditions",
+    "summary": "The conditions for adult use of Ixoya's friendship, matchmaking and paid communication services, operated by NV Developers.",
+    "sections": [
+      {
+        "title": "Acceptance and eligibility",
+        "paragraphs": [
+          "These terms apply to Ixoya.com and the Ixoya app operated by NV Developers. By registering or using the service, you agree to these terms and the linked payment, refund, privacy and community policies. If you do not agree, do not use the service.",
+          "You must be at least 18 years old and legally capable of entering a contract. Do not register a minor or allow a minor to use your account. Provide accurate age, profile and account details and keep your email, OTP and device secure. Do not impersonate another person or share an account."
+        ],
+        "links": {
+          "/privacy": "Privacy Policy",
+          "/guidelines": "Community Guidelines"
+        }
+      },
+      {
+        "title": "The service and financial incentives",
+        "paragraphs": [
+          "Ixoya provides friendship and matchmaking discovery and paid online communications. It does not guarantee a reply, an available communicator, compatible matches, marriage, employment or income. Every interaction must be consensual; a payment creates no entitlement to personal attention, romantic interest or an offline meeting.",
+          "Male members recharge their wallets and pay for chargeable messages and connected calls. Eligible women communicators can earn from those interactions and Ixoya retains a commission. This financial incentive must be understood before using the service. Rates and the current split are disclosed publicly and in the service."
+        ],
+        "links": {
+          "/pricing": "Current prices",
+          "/earnings": "Communicator model"
+        }
+      },
+      {
+        "title": "Payments, delivery and cancellation",
+        "paragraphs": [
+          "Select a wallet recharge option and review the amount before authorising payment through the checkout provider offered. Wallet credits are credited after successful server-side payment verification; a bank debit alone does not establish a completed recharge. Pending payments may need reconciliation.",
+          "Messages and calls are digital services delivered when used. Ending a call stops further intended use but does not cancel already delivered usage. Refund conditions and statutory consumer rights apply. Do not send payments to communicators privately or use Ixoya to move money between accounts."
+        ],
+        "links": {
+          "/payment": "Payment Policy",
+          "/refund": "Refund & Cancellation Policy"
+        }
+      },
+      {
+        "title": "Content, conduct and verification",
+        "paragraphs": [
+          "You are responsible for your content and must have permission to share it. You permit Ixoya to host, display and process it as needed to operate the service and apply safety controls. Do not scrape member data, record calls without appropriate consent, or share another person's intimate content.",
+          "Pornography, sexual services, escort arrangements, abuse, exploitation, fraud, threats, hate, money solicitation and unlawful activities are prohibited. Report concerns and stop interactions that make you uncomfortable. Verification badges or submitted live media do not guarantee a member's age, identity, background or intentions."
+        ],
+        "links": {
+          "/safety": "Safety Guidelines"
+        }
+      },
+      {
+        "title": "Restrictions, closure and disputes",
+        "paragraphs": [
+          "Ixoya may restrict features or suspend accounts to investigate safety risks, unlawful conduct, fraud, billing abuse or policy breaches. You may ask support to review a decision. A genuine refund request, consumer complaint or lawful payment dispute is not itself misconduct.",
+          "Account deletion removes profile access and resets the wallet balance under the current implementation. Contact support about an unresolved recharge, eligible refund or unpaid communicator earnings before deleting. Deletion does not extinguish rights or obligations that cannot lawfully be waived.",
+          "The service can experience interruptions and is not guaranteed to be error free. Nothing in these terms removes non-excludable consumer rights or excludes liability where doing so is unlawful. Indian law applies; competent courts and statutory consumer forums retain their jurisdiction. Contact the grievance channel before escalating an unresolved complaint if practical.",
+          "Material policy changes will be published with an updated date. These terms do not retroactively remove accrued statutory rights. Stop using the service and contact support if you do not accept a change."
+        ],
+        "links": {
+          "/grievance": "Grievance contact",
+          "/delete-account": "Account deletion"
+        }
+      },
+      {
+        "title": "Help & Support Chat",
+        "paragraphs": [
+          "Members can contact official Ixoya Support for free from My Profile. Authorized staff handle support correspondence. Keep passwords, one-time codes and payment credentials out of support chat."
+        ]
+      }
+    ],
+    "updated": "12 December 2026"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "summary": "What personal data Ixoya processes for profiles, conversations, media privacy controls, verification, payments, communicator earnings, referrals and customer support.",
+    "updated": "12 December 2026",
+    "sections": [
+      {
+        "title": "Who handles your information",
+        "paragraphs": [
+          "NV Developers operates Ixoya and handles information supplied through its website and app. Privacy and grievance requests can be addressed to Rahul at info@ixoya.com or to the published Kochi business address. This policy describes the service; it is not a claim of certification or complete legal compliance."
+        ]
+      },
+      {
+        "title": "Information collected",
+        "items": [
+          "Account and profile data: email, name, date of birth where supplied, gender, phone where supplied, location fields, language, interests, communication preferences, biography and photos.",
+          "Conversation and usage data: text messages, shared images, voice notes, participant IDs, image-view and voice-playback events, call signalling, call type, status and connected duration, usage timestamps, reports, blocks and relevant device/network or service logs.",
+          "Verification data: snapshots, submitted video, claimed/detected gender, verification confidence scores or status where the verification feature is used. Automated results can be inaccurate.",
+          "Payment and earnings data: order IDs, payment status, amount, wallet transactions, usage values, communicator earnings, withdrawal requests, payout references, bank verification status and supplied legal name, bank account, IFSC and bank phone details. Payment credentials are entered through the payment provider; do not send passwords, OTPs or CVV details to support.",
+          "Referral data when the programme for eligible women is made available: referral codes or links, referrer and referred account IDs, eligibility and progress events, reward status and amount or wallet/earnings credit, and anti-fraud checks. A programme shown as coming soon does not mean rewards have already accrued.",
+          "Support and safety information: ticket content, contact email, attachments, complaint correspondence, report reasons and details, referenced accounts or messages, moderation actions and restricted audit records."
+        ]
+      },
+      {
+        "title": "How data is used and shared",
+        "paragraphs": [
+          "Data is used to authenticate members, show profiles, provide discovery and private communications, apply automatic deletion controls, operate reports and blocks, moderate content, process wallet payments, earnings, bank verification, withdrawals and referral rewards, maintain ledgers, respond to support, prevent abuse and meet applicable legal requirements. Profile information is visible according to the feature and messages are disclosed to their participants; do not share information you are not comfortable giving to another member.",
+          "Service providers can process data needed for hosting, storage, email, push notifications, media delivery, real-time calling such as Agora, and payment or payout processing such as Razorpay or Cashfree where configured. Payment providers and banks process their own transaction data under their policies. Data may also be disclosed to authorised personnel, lawful authorities or advisers where necessary for support, moderation, disputes, security or legal obligations.",
+          "Ixoya does not offer personal data for sale. Calling and payment providers may process information outside your local area; do not assume that all data stays on your device or in a single country. We do not claim end-to-end encryption or guarantee confidentiality against every recipient or administrator."
+        ],
+        "links": {
+          "https://razorpay.com/privacy/": "Razorpay privacy information",
+          "https://www.cashfree.com/privacypolicy/": "Cashfree privacy information"
+        }
+      },
+      {
+        "title": "Chat media, watermarks and capture limits",
+        "paragraphs": [
+          "Each text message receives an automatic deletion time from the backend ChatPrivacy settings. A shared image remains locked until opened; the receiver's first opening starts the admin-configured view timer, after which expiry processing deletes the message record and stored chat image. Sender preview does not start that timer. Voice notes are deleted after the receiver reaches the admin-configured playback limit. Current values can change through backend settings.",
+          "Receiver-specific user-ID watermarking is being shipped and, where enabled, identifies the intended receiver on displayed images to discourage redistribution. It is a deterrent and traceability control, not a guarantee against copying.",
+          "The mobile app uses best-effort operating-system restrictions against screenshots and screen recording, including during calls; the website also discourages common capture actions. Device and browser protections vary and can be bypassed. Ixoya cannot fully prevent someone from photographing the screen with another phone or camera."
+        ]
+      },
+      {
+        "title": "Voice notes, audio calls and video calls",
+        "paragraphs": [
+          "Voice notes are stored for delivery and playback under the configured playback limit. Live audio and video calls use real-time providers such as Agora for media transport. Ixoya does not intentionally record or store the audio or video content of calls.",
+          "Ixoya retains operational and billing records such as participant IDs, call type, signalling needed to establish the call, provider or channel identifiers, status, timestamps, connected duration, rates, wallet charges, usage and call-summary records. Do not record another member's call without the consent and lawful basis required where you are located."
+        ]
+      },
+      {
+        "title": "Photos, verification media and safety limits",
+        "paragraphs": [
+          "Photo masking is a display feature, not a guarantee that the original cannot be accessed or copied. Verification uploads and original media are stored by the service, and submitting a verification does not establish independently verified legal identity or age.",
+          "Members can report or block another account. Authorised staff may review report details, referenced messages and available account or service records, then warn, restrict, suspend or close accounts or remove content. Blocking affects discovery and contact but does not erase historical records.",
+          "Reported content or media may be copied into restricted moderation evidence storage and retained with audit records as reasonably necessary for safety investigations, fraud prevention, legal claims, child-safety reporting or lawful requests, even when the ordinary message would otherwise expire. Access is limited to authorised personnel with a case need."
+        ]
+      },
+      {
+        "title": "Consent, device permissions and protection",
+        "paragraphs": [
+          "Ixoya asks for device access such as camera, microphone, photo library, notifications or foreground location only when the related feature needs it. You choose whether to grant optional permissions and can withdraw them in device settings, although calls, voice notes, image sharing, verification, discovery or notifications may then stop working. Starting a recording, upload or call instructs Ixoya to process the selected media for that feature; it does not give another member permission to reuse it outside the service.",
+          "We use access controls, restricted moderation storage and other technical and organisational safeguards intended to protect personal data. No app, transmission or storage method is completely secure. Keep your device and OTP secure, do not upload identity documents or highly sensitive media through ordinary chat, and use report and block if content is misused."
+        ]
+      },
+      {
+        "title": "Wallet, bank verification, payouts and referrals",
+        "paragraphs": [
+          "Wallet recharges, communication charges, communicator earnings and withdrawals are processed with ledger records needed for accounting and dispute handling. Bank account details submitted for payouts are reviewed through a bank verification workflow separate from gender or profile verification. Payouts are intended only for currently verified bank details.",
+          "When the female Refer & Earn programme is enabled, Ixoya tracks referral attribution, limited progress toward a configured earnings target and one-time referral rewards. Progress sharing does not expose a referred member's full private financial history."
+        ]
+      },
+      {
+        "title": "Retention, deletion and your choices",
+        "paragraphs": [
+          "You can edit available profile fields, change permissions on your device and request access, correction or deletion through the signed-in account controls or support. No member under 18 is permitted; report suspected minor accounts.",
+          "The current delete-account action revokes access tokens, anonymises the email and names, clears displayed photos, biography, phone and location fields, marks the account deleted and resets wallet credits. It does not automatically erase every message, media file, verification record, bank field, report, referral entry, earnings ledger or financial and withdrawal record. Support can review a broader deletion request and explain applicable retention.",
+          "Automatically expiring text, images and voice notes follow the backend timers or playback limits described above unless reported content is preserved for safety. Financial, earnings, withdrawal, referral reward, fraud, moderation, dispute, accounting and legal records may be retained for the period reasonably required by those purposes or applicable law. A complete record-by-record timetable is not currently published; deletion from active systems or backups may not be immediate.",
+          "For a privacy complaint or an unresolved data request, email the grievance contact with your account identifier and request details. Do not send an OTP or password."
+        ],
+        "links": {
+          "/delete-account": "Deletion instructions and limitations",
+          "/grievance": "Privacy grievance contact"
+        }
+      },
+      {
+        "title": "Help & Support Chat",
+        "paragraphs": [
+          "Support chat stores messages, submitted photos or voice notes, and case activity to handle your request. Authorized support staff can access your conversation. Support chat follows a separate retention period after resolution or closure. Member-to-member chat expiry timers do not apply."
+        ]
+      }
+    ]
+  },
+  "refund": {
+    "title": "Refund & Cancellation Policy",
+    "summary": "How to report a failed recharge, duplicated payment or technical billing error, and the conditions for refunds and cancellation of digital services.",
+    "sections": [
+      {
+        "title": "Eligible refund and adjustment requests",
+        "paragraphs": [
+          "Contact Ixoya support if a payment is duplicated, a successful payment did not result in the correct wallet credits, an incorrect amount was charged, or a technical failure caused a service or billing error. We review payment verification, the wallet ledger and relevant service records.",
+          "Where a failure is confirmed, the remedy may be completion of the missing recharge, correction of an erroneous debit, or an eligible refund to the original payment source. We will explain the proposed resolution; an adjustment is not a replacement for a refund where the law requires one."
+        ]
+      },
+      {
+        "title": "Digital delivery and change of mind",
+        "paragraphs": [
+          "Wallet recharge options are prepaid access to digital conversations. A correctly credited recharge is generally not refundable solely because you changed your mind or did not obtain a reply or a relationship. Successfully delivered messages and connected call time are generally not refundable merely because the interaction did not meet personal expectations.",
+          "This is not an absolute no-refund rule. Non-delivery, duplicate charges, misdescription, unauthorised transactions and applicable consumer rights must still be assessed. Report unconsented transactions promptly to your bank/payment provider as well as Ixoya. No policy here removes a legal remedy."
+        ]
+      },
+      {
+        "title": "How to request a review",
+        "items": [
+          "Email info@ixoya.com from your registered email, or open a support ticket. Use the subject Refund request and include your order/payment ID, transaction date, amount, pack and issue.",
+          "Attach a redacted receipt and describe whether wallet credits were credited or spent. Never include OTPs, passwords, CVV or full card details.",
+          "Report the issue promptly, preferably within 48 hours so records are easier to investigate. This preferred reporting window is not a forfeiture of statutory rights or a ban on later claims.",
+          "Do not repeatedly recharge while a payment is pending. Keep the payment reference and ask support to reconcile it first."
+        ],
+        "links": {
+          "/contact": "Support and correspondence details"
+        }
+      },
+      {
+        "title": "Review, approval and bank credit",
+        "paragraphs": [
+          "Refunds require a support review; there is no automatic customer cash-out of wallet credits. Support will tell you what evidence is needed and confirm the decision, amount and expected processing dates. A fixed internal review or initiation deadline is not currently published; do not assume an instant refund.",
+          "Approved refunds are submitted through the original payment channel wherever possible. We do not offer a cash substitute or redirect a refund to another member or unrelated bank account. Bank/payment-provider credit time starts separately after initiation. Support should provide the available refund reference and provider estimate; contact us if it passes without credit.",
+          "A bank's reversal of a failed debit may be separate from an Ixoya merchant refund. We will reconcile the transaction to avoid a duplicate credit or refund. Any corresponding wallet credits already restored or credited are considered during the review. Applicable mandatory timelines prevail."
+        ]
+      },
+      {
+        "title": "Cancelling usage, accounts and withdrawals",
+        "paragraphs": [
+          "You may cancel a checkout before completion or end a conversation at any time. A payment already completed needs review under this policy. Ending a call does not refund connected time already supplied. No recurring subscription cancellation is required for a one-time wallet recharge.",
+          "Resolve open refunds, disputed balances and unpaid earnings with support before account deletion, because deletion resets wallet credits and removes account access. Communicators can cancel a withdrawal only while it is pending, using the available withdrawal control; approved or paid requests require support review.",
+          "You may raise a genuine payment dispute with your bank/provider and use statutory complaint routes. Provide accurate information and tell support about existing disputes so the same transaction is not refunded twice."
+        ],
+        "links": {
+          "/delete-account": "Account deletion",
+          "/earnings": "Withdrawal rules",
+          "/grievance": "Escalate a complaint"
+        }
+      }
+    ]
+  },
+  "payment": {
+    "title": "Payment Policy",
+    "summary": "How Ixoya accepts customer payments, verifies wallet recharges, delivers digital services and shares eligible revenue with women communicators.",
+    "sections": [
+      {
+        "title": "Customer payment and credit recharge",
+        "paragraphs": [
+          "Select a recharge pack, review the INR amount and authorise the payment in the checkout offered. The selected wallet credits are added after the server verifies a paid order with the configured provider. A redirect, screenshot or pending bank debit alone does not establish success. Keep your order/payment reference.",
+          "Ixoya supports Razorpay and Cashfree integrations. The available provider and its test/live environment depend on the account configuration and the checkout shown; the presence of an integration is not a statement that either provider has approved Ixoya's business category. Test/sandbox transactions do not constitute a real paid recharge.",
+          "Do not send funds directly to a communicator or to a support agent's personal account. We do not require your OTP, CVV or banking password to resolve a recharge issue."
+        ],
+        "links": {
+          "/pricing": "Current recharge packs and charges",
+          "/contact": "Payment support"
+        }
+      },
+      {
+        "title": "How the wallet works",
+        "paragraphs": [
+          "Your wallet records the balance available for conversations inside Ixoya. Recharge your wallet through the checkout offered, then use the balance for eligible messages and connected calls. Wallet credits cannot be transferred between users, spent at other merchants or withdrawn by customers as cash. They are not an investment and do not earn interest.",
+          "This description is not a claim of RBI authorisation, a licensed prepaid instrument or payment-provider eligibility. The combination of prepaid wallet credits, paid member conversations and communicator payouts must be disclosed for provider and legal review. Communicator earnings are separately calculated in INR from eligible recorded usage, rather than a customer's withdrawal of wallet balances."
+        ]
+      },
+      {
+        "title": "Digital delivery and billing",
+        "paragraphs": [
+          "No physical goods are sold or shipped through a credit recharge. Digital credit delivery follows successful payment verification and may be delayed by provider confirmation, connectivity or reconciliation. If payment succeeds but wallet credits do not appear, use the existing payment-status check or contact support before paying again.",
+          "Male members pay message/photo charges and connected audio/video duration under the current model. Calls use per-second rates with recorded billing ticks and ledger rounding. Women do not spend wallet credits. Prices and service status are displayed on the public pricing page; review them before use.",
+          "The total shown before payment is the amount authorised. Any additional mandatory charge or tax must be disclosed before confirmation. Transaction records are available through the account; request a receipt or applicable tax invoice from support. We make no unverified GST-registration claim."
+        ],
+        "links": {
+          "/pricing": "Current billing rates",
+          "/refund": "Non-delivery and refunds"
+        }
+      },
+      {
+        "title": "Revenue share, commission and withdrawals",
+        "paragraphs": [
+          "Eligible women communicators can receive a share of recorded gross paid chat, audio and video usage. Ixoya retains the remaining commission. The current percentages, example split and withdrawal minimum are shown below and on the earnings page. The model creates a financial incentive for paid conversations; payment does not imply romantic interest.",
+          "A recharge is not automatically or immediately transferred to a particular communicator. Earnings depend on recorded eligible usage, available balance, review and payout handling. Bank details are required to request withdrawal. Customer wallet balances, recorded earnings, pending requests and paid withdrawals are separate records.",
+          "A payment gateway's settlement to Ixoya is separate from Ixoya's payment to communicators. Communicator payouts may require separate provider approval, agreements, verification and tax treatment; a checkout integration does not establish payout authorisation."
+        ],
+        "links": {
+          "/earnings": "Complete earnings and withdrawal rules"
+        }
+      },
+      {
+        "title": "Failures, refunds and complaints",
+        "paragraphs": [
+          "Failed, duplicated, unauthorised or miscredited transactions should be reported with the payment reference. Approved refunds normally return to the original source; customers cannot use a refund request to transfer funds to another person.",
+          "Contact support for a transaction review. You retain applicable consumer and bank dispute rights. Deliberate fraud, fabricated payment evidence or abuse may be investigated, but raising a genuine dispute is not a policy violation."
+        ],
+        "links": {
+          "/refund": "Refund & Cancellation Policy",
+          "/grievance": "Grievance contact"
+        }
+      }
+    ]
+  },
+  "earnings": {
+    "title": "Communicator Earnings & Withdrawals",
+    "summary": "An accurate explanation of women communicator earnings, Ixoya commission, available balances, bank withdrawals and payout limitations.",
+    "sections": [
+      {
+        "title": "Who earns and who pays",
+        "paragraphs": [
+          "Under the current model, male members buy conversation wallet credits and pay for chargeable text/photo messages and connected audio/video calls. Women members do not spend wallet credits and can accrue earnings from eligible paid interactions as communicators. Ixoya retains a commission.",
+          "Communicators may be motivated by earnings to participate in conversations. This must not be represented as guaranteed affection, a relationship, a verified match, employment or assured income. No member is obliged to accept a call, continue a conversation or meet offline."
+        ]
+      },
+      {
+        "title": "How earnings and commission are calculated",
+        "paragraphs": [
+          "The ledger derives eligible gross conversation value from recorded credit usage and the billing reference credit value; legacy usage can use configured fallback gross rates. The configured communicator share and Ixoya commission are applied to that value. The current share and a â‚¹100 illustration appear below.",
+          "Earnings are not the same as the full amount a customer recharged. Availability, duration, paid usage, rate settings, rounding and ledger records affect the result. Current rates and shares are configurable; review the earnings screen and contact support about discrepancies. No guaranteed daily or monthly earnings are advertised."
+        ]
+      },
+      {
+        "title": "Available balance and requesting withdrawal",
+        "paragraphs": [
+          "The current minimum withdrawal request is â‚¹100 of available earnings. Add accurate legal name and bank details in your profile. The request form and available balance determine whether a request can be made. Completing a bank field is not proof that an independent KYC or bank-ownership check has been completed.",
+          "Paid withdrawals and pending/approved requests reduce the available balance. Only one pending or approved withdrawal can be in progress at a time. Submit an amount within the available balance; your bank details are recorded with the request for review.",
+          "The existing system supports pending, approved, paid and cancelled handling. A submitted request is not an immediate transfer. A pending request can be cancelled using the available control; contact support about an approved request. A transfer to the bank follows review, and bank processing can take additional time."
+        ]
+      },
+      {
+        "title": "Review, taxes and payout timing",
+        "paragraphs": [
+          "Ixoya reviews withdrawal requests and may need clarification of bank details, account ownership, identity, disputed usage or suspicious activity. A fixed review/transfer deadline is not currently published; ask support to confirm an expected processing date for your request. No instant or guaranteed payout timing is promised.",
+          "The recorded share is not a guarantee of after-tax income. Applicable withholding, invoicing, tax reporting and treatment of refunds/chargebacks must be assessed by the operator and disclosed where relevant; no fixed tax deduction or payout fee is represented here. Ask support for a clear reconciliation of a disputed or adjusted amount.",
+          "Communicator payouts and customer collections need appropriate provider approval and beneficiary checks. The earnings feature alone does not establish payment-provider approval, employment status or a regulatory licence. Do not use the system for self-payments, circular transactions, collusion or money transfers unrelated to genuine conversations."
+        ]
+      },
+      {
+        "title": "Complaints and account closure",
+        "paragraphs": [
+          "For a missing usage entry, disputed commission or delayed withdrawal, contact support with the date, relevant usage/withdrawal ID and amount. Do not email an unredacted bank statement or credentials. Escalate unresolved matters to the grievance contact.",
+          "Before deleting your account, contact support about outstanding withdrawals or payable earnings. Account deletion resets wallet credits and removes access; the published policy does not declare lawful earned amounts automatically forfeited. Historical records may be retained for reconciliation, disputes and legal duties."
+        ],
+        "links": {
+          "/contact": "Contact support",
+          "/grievance": "Grievance escalation",
+          "/delete-account": "Account deletion"
+        }
+      }
+    ]
+  },
+  "safety": {
+    "title": "Safety Guidelines",
+    "summary": "Practical safety rules for adults using Ixoya's friendship, matchmaking and paid conversation features.",
+    "sections": [
+      {
+        "title": "Adults only and informed participation",
+        "paragraphs": [
+          "Ixoya is for people aged 18 and over. Do not create an account for a child or involve a minor in a chat, call, profile or verification. Report suspected underage use immediately and stop the interaction.",
+          "A live-media check or verification badge does not establish legal age, identity, background, marital status or trustworthy intentions. Women communicators can earn from eligible paid conversations. This financial incentive is not evidence of romantic interest or a promise of a relationship."
+        ]
+      },
+      {
+        "title": "Consent and prohibited activity",
+        "items": [
+          "Respect a refusal and stop when asked. Do not pressure a member to remain in a paid call, spend money, share personal details or meet offline.",
+          "No pornography, sexual services, escort arrangements, exploitation, sexual coercion, trafficking or content involving child abuse. Do not solicit or pay for prohibited content or services.",
+          "No harassment, threats, stalking, hateful abuse, impersonation, fake relationships for financial exploitation, scams or illegal activity.",
+          "Do not record, publish or distribute another person's call, messages, image or personal details without the necessary consent and lawful basis."
+        ]
+      },
+      {
+        "title": "Protect your money and personal information",
+        "paragraphs": [
+          "Recharge your wallet only through the checkout presented by Ixoya. Do not send personal transfers, gifts, loans, investments or emergency payments to someone you meet online. Do not share OTPs, passwords, card details, ID documents, your exact address or intimate media in a conversation.",
+          "Control your spending by reviewing rates, your wallet balance and the usage ledger. Leave a call when you wish to stop. Photo masking is a display control, not a promise that original media cannot be accessed or copied. Consider what another participant could save before sharing."
+        ]
+      },
+      {
+        "title": "Reports, blocking and offline meetings",
+        "paragraphs": [
+          "Use the profile/conversation report and block tools. Email info@ixoya.com with the relevant account details, dates and a description if you cannot use the tools. Keep screenshots or references privately and redact unrelated personal information. Moderation actions can include warnings, restrictions or suspension; no response or outcome is guaranteed in advance.",
+          "If you choose to meet someone offline, first assess the risks independently. Meet in a public place, arrange your own transport and tell someone you trust where you will be. Do not assume Ixoya has performed a criminal-background check.",
+          "For immediate danger, contact local emergency services first. Ixoya is not an emergency, counselling or law-enforcement service."
+        ],
+        "links": {
+          "/contact": "Report a safety issue",
+          "/grievance": "Escalate an unresolved report"
+        }
+      }
+    ]
+  },
+  "guidelines": {
+    "title": "Community Guidelines",
+    "summary": "The standards expected from customers and communicators using Ixoya's online community.",
+    "sections": [
+      {
+        "title": "Be truthful and respectful",
+        "paragraphs": [
+          "Use an accurate adult profile and content you have the right to share. Do not impersonate others, hide that you are a paid communicator when relevant, manufacture verification claims or promise affection, matches or earnings to induce payment. No harassment, hate, threats, stalking or unwanted persistent contact."
+        ]
+      },
+      {
+        "title": "No prohibited content or services",
+        "paragraphs": [
+          "Do not offer or request pornography, sexual services, escort arrangements, exploitation, child sexual abuse material, illegal goods or unlawful activity. No minor may use or participate in the service. Do not share another person's intimate content or record/distribute calls without required consent."
+        ]
+      },
+      {
+        "title": "Keep payments legitimate",
+        "paragraphs": [
+          "Do not solicit off-platform payments, loans or investments from members. Do not create artificial paid activity, collude to extract payouts, use stolen payment methods, fake a receipt or use recharges to transfer money. A genuine billing complaint or lawful bank dispute is permitted.",
+          "Communicators must respect consent and avoid deception or pressure intended to prolong paid interactions. Customers must not treat a payment as an entitlement to a conversation, relationship or meeting."
+        ]
+      },
+      {
+        "title": "Reporting and enforcement",
+        "paragraphs": [
+          "Use report and block for breaches. Ixoya may warn, restrict, suspend or close accounts after reviewing available records and safety concerns. Contact support to ask for review or correction of an enforcement decision. Do not retaliate against a reporter or publish private information."
+        ],
+        "links": {
+          "/safety": "Safety Guidelines",
+          "/grievance": "Grievance contact"
+        }
+      }
+    ]
+  },
+  "grievance": {
+    "title": "Grievance Contact & Escalation",
+    "summary": "How to escalate an unresolved payment, refund, payout, privacy or safety complaint to Ixoya's grievance contact.",
+    "sections": [
+      {
+        "title": "Contact the grievance representative",
+        "paragraphs": [
+          "Rahul is the business and grievance contact for NV Developers, the operator of Ixoya. Email info@ixoya.com with the subject Grievance â€“ your ticket reference. You may also send business correspondence to the Kochi address below.",
+          "This contact route is available without logging in. It covers unresolved account, payment, refund, communicator earnings, privacy and safety matters."
+        ]
+      },
+      {
+        "title": "What to include",
+        "items": [
+          "Your registered email/account identifier and a safe contact email.",
+          "The ticket, order, payment or withdrawal reference where applicable, relevant dates and the amount in dispute.",
+          "A short account of what happened, the response received and the remedy requested.",
+          "Relevant redacted evidence. Do not include passwords, OTPs, CVV, full card details or unrelated private media."
+        ]
+      },
+      {
+        "title": "Review and escalation",
+        "paragraphs": [
+          "The grievance contact reviews the complaint and may ask for relevant information. Keep the correspondence and reference number. We do not advertise a guaranteed resolution outcome or a fixed voluntary response deadline here; applicable legal complaint timelines remain binding.",
+          "If unresolved, you retain your rights to approach your bank/payment provider for a transaction dispute, competent consumer authorities or another appropriate statutory forum. This process does not prevent lawful external escalation. Immediate safety emergencies should be directed to local emergency services."
+        ],
+        "links": {
+          "/refund": "Refund process",
+          "/privacy": "Privacy and retained information",
+          "/earnings": "Withdrawal rules"
+        }
+      }
+    ]
+  },
+  "delete-account": {
+    "title": "Account Deletion Instructions",
+    "summary": "How to close an Ixoya account, what is deleted or retained, and how wallet, earnings, withdrawals and referral rewards are handled.",
+    "updated": "10 December 2026",
+    "sections": [
+      {
+        "title": "Before you delete",
+        "paragraphs": [
+          "Resolve an open recharge issue, refund request, payment dispute, bank-verification review, communicator withdrawal or referral reward question with support first. The self-service action resets wallet credits to zero and removes account access; it does not automatically refund wallet balance, submit or complete a withdrawal, or convert earnings or referral rewards to cash.",
+          "Contact info@ixoya.com about an eligible unresolved refund, recorded earnings, pending withdrawal or earned referral reward before proceeding. Account closure does not remove rights or obligations that cannot lawfully be waived, and this policy does not declare lawfully payable recorded amounts automatically forfeited."
+        ]
+      },
+      {
+        "title": "Request deletion in the app or website",
+        "items": [
+          "Sign in to Ixoya in the app or on the website.",
+          "Open Profile or Settings and choose Delete account.",
+          "Read the confirmation, resolve outstanding financial issues and confirm only if you wish to close the account permanently.",
+          "The service revokes access tokens and marks the account deleted. The deleted profile and prior wallet balance cannot be restored through a self-service undo."
+        ],
+        "links": {
+          "/app/profile": "Open member profile"
+        }
+      },
+      {
+        "title": "Request deletion by email",
+        "paragraphs": [
+          "If you cannot use the app or website control, email info@ixoya.com, preferably from your registered address, with the subject Delete my Ixoya account. Include your account identifier and say whether you request account closure, deletion review of retained data, or both. Support may need to verify ownership; never provide your password or OTP.",
+          "Self-service closure is applied when the request is confirmed. A fixed voluntary deadline for manually reviewed email requests or deletion from every backup is not currently published; support will provide the expected processing date, and any mandatory data-protection deadline still applies."
+        ]
+      },
+      {
+        "title": "What is deleted or anonymised",
+        "paragraphs": [
+          "The current action replaces the account email and names with deletion placeholders, clears displayed photos, biography, phone, city, state and district, removes the profile from active use, marks the account deleted, resets wallet credits and revokes access tokens.",
+          "Automatically expiring chat text is deleted under the backend text timer. Shared chat images are deleted after the receiver's configured view timer, and voice notes after the configured playback limit. Account closure does not accelerate every message or media timer, erase content already copied by a recipient, or override safety preservation of reported content. Contact support to request review of remaining messages, uploaded media or verification records."
+        ]
+      },
+      {
+        "title": "What may be retained",
+        "paragraphs": [
+          "Ixoya may retain the minimum records reasonably needed for completed purchases, wallet and usage ledgers, earnings calculations, bank verification, withdrawal requests and payout references, referral attribution, progress and rewards, refunds, chargebacks, tax or accounting, fraud and security investigations, support history and legal obligations. Bank snapshots or verification records connected to a payout may therefore remain with the financial record.",
+          "Reports, referenced messages or media, moderation evidence and audit history may be retained in restricted storage for user safety, child-safety duties, disputes, legal claims or lawful authority requests even when the ordinary message would otherwise expire. Access is limited to authorised personnel with a case need.",
+          "No fixed retention period is currently published for every category. Retained records are kept for the purpose and period reasonably required by applicable financial, safety, security or legal duties, and backups may clear on a later cycle. Support should explain the category and reason when a deletion request is limited."
+        ],
+        "links": {
+          "/privacy": "Privacy Policy",
+          "/grievance": "Escalate a deletion concern"
+        }
+      }
+    ]
+  }
+}

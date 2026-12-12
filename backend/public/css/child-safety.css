@@ -1,0 +1,44 @@
+.ix-safety-admin{background:#0e101b;color:#efeef6;margin:0;font:15px Roboto,system-ui,sans-serif}
+.ix-safety-admin main{max-width:1050px;margin:auto;padding:clamp(16px,4vw,40px)}
+.ix-safety-admin a{color:#cdbbff}
+.ix-safety-heading,.ix-safety-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ix-safety-heading{justify-content:space-between}
+.ix-safety-heading strong{color:#ffb5ba}
+.ix-safety-panel{background:#171a2a;border:1px solid #31354b;border-radius:16px;padding:16px;margin-bottom:16px}
+.ix-safety-controls label,.ix-safety-dialog label{display:grid;gap:6px}
+.ix-safety-controls input,.ix-safety-controls select,.ix-safety-admin button,.ix-safety-dialog button,.ix-safety-dialog select,.ix-safety-dialog textarea{font:inherit;color:inherit;background:#22253a;border:1px solid #4b4c67;border-radius:9px;padding:9px}
+.ix-safety-admin button,.ix-safety-dialog button{cursor:pointer}
+.ix-safety-admin button:disabled,.ix-safety-dialog button:disabled{opacity:.45;cursor:default}
+.ix-safety-admin .ix-danger{color:#ffb5ba}
+.ix-safety-cases{padding:0;list-style:none;display:grid;gap:8px}
+.ix-safety-cases button{text-align:left;width:100%}
+.ix-safety-cases li[data-urgent=true] button{border-color:#d46e82}
+.ix-safety-details{white-space:pre-wrap;overflow-wrap:anywhere}
+.ix-safety-dialog{width:min(420px,calc(100vw - 40px));border:1px solid #4b365a;border-radius:18px;background:#241829;color:#fff;padding:20px;font:15px system-ui,sans-serif}
+.ix-safety-dialog::backdrop{background:#000a}
+.ix-safety-dialog form{display:grid;gap:14px}
+.ix-safety-dialog h2,.ix-safety-dialog p{margin:0}
+.ix-safety-dialog footer{display:flex;gap:8px;justify-content:flex-end}
+.ix-safety-admin { background:#120f20; color:#f5effa; color-scheme:dark; font:13px Inter,system-ui,sans-serif; }
+.ix-safety-admin main { max-width:1380px; padding:16px; }
+.ix-safety-admin h1 { font-size:23px; margin:0; }
+.ix-safety-admin :is(h2,h3) { font-size:15px; }
+.ix-safety-admin a { color:#ff96ca; text-decoration:none; }
+.ix-safety-heading { padding-bottom:10px; border-bottom:1px solid #352c49; }
+.ix-safety-panel { background:#1c172c; border-color:#352c49; border-radius:10px; padding:10px; }
+.ix-safety-controls { align-items:end; gap:7px; }
+.ix-safety-controls :is(input,select,button), .ix-safety-admin .ix-button {
+  box-sizing:border-box; min-height:32px; padding:5px 9px; font-size:12px; background:#262037; border:1px solid #352c49; border-radius:8px;
+}
+.ix-safety-table-wrap { margin-block:9px; overflow:auto; max-height:60dvh; }
+.ix-safety-table { width:100%; min-width:680px; border-spacing:0; font-size:12px; text-align:left; }
+.ix-safety-table th { position:sticky; top:0; background:#27213a; font-size:11px; }
+.ix-safety-table :is(th,td) { padding:6px 9px; border-bottom:1px solid #352c49; }
+.ix-safety-table tbody tr:hover { background:#251c35; }
+.ix-safety-shell { min-height:100dvh; display:grid; }
+.ix-safety-shell main { box-sizing:border-box; min-width:0; width:100%; margin:0 auto; }
+.ix-safety-shell .ix-safety-sidebar { position:sticky; top:0; height:100dvh; box-sizing:border-box; border-right:1px solid #352c49; }
+.ix-safety-sidebar .ix-admin-link { display:flex; }
+@media (max-width:980px) {
+  .ix-safety-shell .ix-safety-sidebar { display:none; }
+}

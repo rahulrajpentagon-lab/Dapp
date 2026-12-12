@@ -1,0 +1,154 @@
+{
+  "expo": {
+    "name": "Ixoya",
+    "slug": "aurelia",
+    "version": "1.0.77",
+    "orientation": "portrait",
+    "icon": "./assets/ixoya-app-icon-bordered.png",
+    "scheme": "ixoya",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ixoya.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow Ixoya to use the camera for video calls and face verification.",
+        "NSMicrophoneUsageDescription": "Allow Ixoya to use the microphone for voice and video calls.",
+        "LSApplicationQueriesSchemes": [
+          "phonepe",
+          "tez",
+          "paytm",
+          "bhim",
+          "upi"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.ixoya.mobile",
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 77,
+      "softwareKeyboardLayoutMode": "resize",
+      "usesCleartextTraffic": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "blockedPermissions": [
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#190E20",
+        "foregroundImage": "./assets/ixoya-adaptive-icon-bordered.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "ixoya"
+            },
+            {
+              "scheme": "https",
+              "host": "ixoya.com",
+              "pathPrefix": "/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-image",
+      "expo-dev-client",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Ixoya to access your photos for your profile."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Ixoya to use the camera for video calls and face verification.",
+          "microphonePermission": "Allow Ixoya to use the microphone for voice and video calls.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Ixoya requires your approximate city to finish registration and show nearby profiles.",
+          "isAndroidBackgroundLocationEnabled": false,
+          "isAndroidForegroundServiceEnabled": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "sounds": [],
+          "enableBackgroundRemoteNotifications": true
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Ixoya to use the microphone for voice notes and calls.",
+          "recordAudioAndroid": true,
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": false,
+            "enableShrinkResourcesInReleaseBuilds": false,
+            "packagingOptions": {
+              "exclude": [
+                "**/libagora_spatial_audio_extension.so",
+                "**/libagora_lip_sync_extension.so",
+                "**/libagora_clear_vision_extension.so",
+                "**/libagora_segmentation_extension.so",
+                "**/libagora_face_capture_extension.so",
+                "**/libagora_screen_capture_extension.so"
+              ]
+            },
+            "minSdkVersion": 24,
+            "compileSdkVersion": 37,
+            "targetSdkVersion": 36,
+            "usesCleartextTraffic": true,
+            "newArchEnabled": true
+          },
+          "ios": {
+            "deploymentTarget": "16.4",
+            "newArchEnabled": true
+          }
+        }
+      ],
+      "expo-web-browser"
+    ],
+    "extra": {
+      "apiUrl": "https://ixoya.com/api",
+      "eas": {
+        "projectId": "77875846-8547-44ff-939f-f2544ec4f175"
+      }
+    },
+    "owner": "rahulrajnv2026"
+  }
+}

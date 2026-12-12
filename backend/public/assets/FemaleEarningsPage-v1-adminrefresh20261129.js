@@ -1,0 +1,260 @@
+import { $, G as jsxRuntime, Z as reactModule } from './index-ixoya-no-otp-20261125.js?v=20261211-chat-exact';
+import { Pagination, exportCsv } from './AdminTableControls.js';
+
+const React = $(reactModule(), 1);
+const JSX = jsxRuntime();
+
+function inr(value) {
+  return `₹${(Number(value) || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function dateInputValue(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+async function adminRequest(path, options = {}) {
+  const token = localStorage.getItem('ixoya_admin_token');
+  const response = await fetch(`/api${path}`, {
+    method: options.method || 'GET',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      ...(token ? { 'X-Admin-Key': token } : {}),
+    },
+    body: options.body ? JSON.stringify(options.body) : undefined,
+  });
+  const text = await response.text();
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text }; }
+  if (!response.ok) throw new Error(data.message || `Request failed (${response.status})`);
+  return data;
+}
+
+function FemaleEarningsPage() {
+  const [rows, setRows] = React.useState([]);
+  const [query, setQuery] = React.useState('');
+  const [search, setSearch] = React.useState('');
+  const [status, setStatus] = React.useState('all');
+  const [sort, setSort] = React.useState('default');
+  const [page, setPage] = React.useState(1);
+  const [perPage, setPerPage] = React.useState(10);
+  const [lastPage, setLastPage] = React.useState(1);
+  const [total, setTotal] = React.useState(0);
+  const [enabled, setEnabled] = React.useState(false);
+  const [loading, setLoading] = React.useState(true);
+  const [busyId, setBusyId] = React.useState(null);
+  const [expandedId, setExpandedId] = React.useState(null);
+  const [amounts, setAmounts] = React.useState({});
+  const [error, setError] = React.useState('');
+  const [notice, setNotice] = React.useState('');
+  const [dateTo, setDateTo] = React.useState(() => dateInputValue(new Date()));
+  const [dateFrom, setDateFrom] = React.useState(() => {
+    const date = new Date();
+    date.setDate(date.getDate() - 29);
+    return dateInputValue(date);
+  });
+  const [settlement, setSettlement] = React.useState(null);
+
+  const load = React.useCallback(async (currentPage = page, currentSearch = search) => {
+    setLoading(true);
+    setError('');
+    try {
+      const params = new URLSearchParams({ page: String(currentPage), perPage: String(perPage) });
+      if (currentSearch.trim()) params.set('search', currentSearch.trim());
+      const settlementParams = new URLSearchParams({ from: dateFrom, to: dateTo });
+      const [result, settlementResult] = await Promise.all([
+        adminRequest(`/admin/female-earnings?${params}`),
+        adminRequest(`/admin/female-earnings/settlements?${settlementParams}`),
+      ]);
+      setRows(result.users || []);
+      setPage(result.page || 1);
+      setLastPage(result.lastPage || 1);
+      setTotal(result.total || 0);
+      setEnabled(Boolean(result.payoutsEnabled));
+      setSettlement(settlementResult);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Could not load female earnings.');
+    } finally {
+      setLoading(false);
+    }
+  }, [page, search, dateFrom, dateTo, perPage]);
+
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setPage(1);
+      load(1, query);
+      setSearch(query);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [query, dateFrom, dateTo, perPage]);
+
+  const visibleRows = rows.filter(row => status === 'all' || row.payoutStatus.toLowerCase() === status);
+  if (sort === 'balance') visibleRows.sort((a, b) => b.availableBalanceInr - a.availableBalanceInr);
+  if (sort === 'name') visibleRows.sort((a, b) => a.name.localeCompare(b.name));
+  const settlementTotals = settlement?.totals || {};
+
+  async function pay(row) {
+    const rawAmount = String(amounts[row.id] ?? row.availableBalanceInr ?? '').trim();
+    const amount = Number(rawAmount);
+    if (!Number.isFinite(amount) || amount < 1 || amount > Number(row.availableBalanceInr)) {
+      setError(`Enter ₹1 or more, up to this user's available balance (${inr(row.availableBalanceInr)}).`);
+      return;
+    }
+    if (!window.confirm(`Send ${inr(amount)} to ${row.name}'s bank account ending ${String(row.bank?.accountNumber || '').slice(-4)}?`)) return;
+    setBusyId(row.id);
+    setError('');
+    setNotice('');
+    try {
+      const result = await adminRequest(`/admin/female-earnings/${encodeURIComponent(row.id)}/payout`, {
+        method: 'POST',
+        body: { amount: amount.toFixed(2) },
+      });
+      setNotice(`${result.message}${result.payout?.gatewayPayoutId ? ` RazorpayX ID: ${result.payout.gatewayPayoutId}.` : ''}`);
+      await load(page, search);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Could not submit the payout.');
+      await load(page, search);
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function refreshPayout(row) {
+    const payout = row.payoutHistory?.find(item => item.gateway === 'razorpayx' && item.status === 'processing');
+    if (!payout?.id) return;
+    setBusyId(row.id);
+    setError('');
+    setNotice('');
+    try {
+      const result = await adminRequest(`/admin/female-earnings/payouts/${payout.id}/refresh`, { method: 'POST' });
+      setNotice(result.message || 'Payout status refreshed.');
+      await load(page, search);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Could not refresh payout status.');
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  return JSX.jsxs('div', { className: 'page page-wide admin-page ac-page female-earnings-dashboard', children: [
+    JSX.jsxs('div', { className: 'ac-page-bar', children: [
+      JSX.jsxs('div', { children: [
+        JSX.jsx('p', { className: 'ac-page-meta', children: 'Daily settlements and member payout balances' }),
+      ] }),
+      JSX.jsx('button', { type: 'button', className: 'btn btn-soft', onClick: () => load(page, search), disabled: loading, children: 'Refresh' }),
+    ] }),
+    JSX.jsxs('div', { className: 'admin-filter-row female-earnings-filters', children: [
+      JSX.jsx('input', { className: 'input', type: 'search', value: query, onChange: event => setQuery(event.target.value), placeholder: 'Search ID, name, email or phone', 'aria-label': 'Search female users' }),
+      JSX.jsx('select', { className: 'input', value: status, onChange: event => setStatus(event.target.value), 'aria-label': 'Filter payout status on this page', children: [
+        JSX.jsx('option', { value: 'all', children: 'All statuses on page' }),
+        JSX.jsx('option', { value: 'pending', children: 'Pending' }),
+        JSX.jsx('option', { value: 'processing', children: 'Processing' }),
+        JSX.jsx('option', { value: 'paid', children: 'Paid' }),
+        JSX.jsx('option', { value: 'partially paid', children: 'Partially paid' }),
+        JSX.jsx('option', { value: 'failed', children: 'Failed' }),
+      ] }),
+      JSX.jsx('select', { className: 'input', value: sort, onChange: event => setSort(event.target.value), 'aria-label': 'Sort members on this page', children: [
+        JSX.jsx('option', { value: 'default', children: 'Default order' }),
+        JSX.jsx('option', { value: 'balance', children: 'Page: highest balance' }),
+        JSX.jsx('option', { value: 'name', children: 'Page: name' }),
+      ] }),
+      JSX.jsx('span', { className: 'ac-page-meta', children: `${total} female users` }),
+    ] }),
+    JSX.jsxs('div', { className: 'admin-filter-row', children: [
+      JSX.jsx('label', { className: 'ac-page-meta', children: 'Settlement period from' }),
+      JSX.jsx('input', { className: 'input', type: 'date', value: dateFrom, max: dateTo, onChange: event => setDateFrom(event.target.value) }),
+      JSX.jsx('label', { className: 'ac-page-meta', children: 'to' }),
+      JSX.jsx('input', { className: 'input', type: 'date', value: dateTo, min: dateFrom, max: dateInputValue(new Date()), onChange: event => setDateTo(event.target.value) }),
+    ] }),
+    !enabled ? JSX.jsx('div', { className: 'admin-error', role: 'status', children: 'RazorpayX payouts are not enabled on the server. This page is read-only until the RazorpayX account identifier, credentials and webhook are configured.' }) : null,
+    error ? JSX.jsx('div', { className: 'admin-error', role: 'alert', children: error }) : null,
+    notice ? JSX.jsx('p', { className: 'admin-ok', role: 'status', children: notice }) : null,
+    loading ? JSX.jsx('p', { className: 'muted', children: 'Loading earnings…' }) : null,
+    JSX.jsxs('div', { className: 'ac-mini-kpi', children: [
+      JSX.jsxs('div', { className: 'ac-mini', children: [JSX.jsx('span', { children: 'Gross earned (period)' }), JSX.jsx('strong', { children: inr(settlementTotals.grossEarningsInr) })] }),
+      JSX.jsxs('div', { className: 'ac-mini', children: [JSX.jsx('span', { children: 'Admin commission' }), JSX.jsx('strong', { children: inr(settlementTotals.adminCommissionInr) })] }),
+      JSX.jsxs('div', { className: 'ac-mini', children: [JSX.jsx('span', { children: 'Net earned (period)' }), JSX.jsx('strong', { children: inr(settlementTotals.netEarningsInr) })] }),
+      JSX.jsxs('div', { className: 'ac-mini ok', children: [JSX.jsx('span', { children: 'Paid out (period)' }), JSX.jsx('strong', { children: inr(settlementTotals.payoutsSettledInr) })] }),
+      JSX.jsxs('div', { className: 'ac-mini warn', children: [JSX.jsx('span', { children: 'Pending payout (all dates)' }), JSX.jsx('strong', { children: inr(settlementTotals.pendingPayoutInr) })] }),
+      JSX.jsxs('div', { className: 'ac-mini ok', children: [JSX.jsx('span', { children: 'Available balance (all dates)' }), JSX.jsx('strong', { children: inr(settlementTotals.availableBalanceInr) })] }),
+    ] }),
+    JSX.jsxs('section', { className: 'ac-panel', children: [
+      JSX.jsxs('div', { className: 'ac-page-bar', children: [
+        JSX.jsxs('div', { children: [JSX.jsx('h2', { children: 'Daily settlement plan' }), JSX.jsx('p', { className: 'ac-page-meta', children: 'Payouts are allocated to the oldest earned days first. “Paid out” is the actual bank settlement date.' })] }),
+        JSX.jsx('span', { className: 'ac-page-meta', children: `${settlement?.from || dateFrom} to ${settlement?.to || dateTo}` }),
+      ] }),
+      JSX.jsx('div', { className: 'admin-table-wrap ac-table-wrap', style: { overflowX: 'auto' }, children: JSX.jsxs('table', { className: 'admin-table', style: { minWidth: '1320px' }, children: [
+        JSX.jsx('thead', { children: JSX.jsxs('tr', { children: ['Date', 'Total earned', 'Admin commission', 'Net to women', 'Paid from day', 'Pending', 'Processing', 'Available', 'Payouts sent that day', 'Status'].map(label => JSX.jsx('th', { children: label }, label)) }) }),
+        JSX.jsx('tbody', { children: (settlement?.days || []).slice().reverse().map(day => JSX.jsxs('tr', { children: [
+          JSX.jsx('td', { children: day.date === dateInputValue(new Date()) ? 'Today' : new Date(`${day.date}T12:00:00`).toLocaleDateString('en-IN') }),
+          JSX.jsx('td', { children: inr(day.grossEarningsInr) }),
+          JSX.jsx('td', { children: inr(day.adminCommissionInr) }),
+          JSX.jsx('td', { children: inr(day.netEarningsInr) }),
+          JSX.jsx('td', { children: inr(day.paidFromEarningsInr) }),
+          JSX.jsx('td', { children: inr(day.pendingPayoutInr) }),
+          JSX.jsx('td', { children: inr(day.processingPayoutInr) }),
+          JSX.jsx('td', { children: inr(day.availableBalanceInr) }),
+          JSX.jsx('td', { children: `${inr(day.payoutsSettledInr)} (${day.payoutsSettledCount || 0})` }),
+          JSX.jsx('td', { children: JSX.jsx('span', { className: `chip muted status-${String(day.status || '').toLowerCase()}`, children: day.status || '—' }) }),
+        ] }, day.date)) }),
+      ] }) }),
+    ] }),
+    JSX.jsx('div', { className: 'admin-table-wrap ac-table-wrap', style: { overflowX: 'auto' }, children: JSX.jsxs('table', { className: 'admin-table', style: { minWidth: '1650px' }, children: [
+      JSX.jsx('thead', { children: JSX.jsxs('tr', { children: [
+        'User ID', 'Name', 'Email', 'Phone', 'Total Earnings (gross)', 'Admin Commission', 'Net Earnings', 'Previously Paid', 'Pending Payout', 'Available Balance', 'Payout Status', 'Action',
+      ].map(label => JSX.jsx('th', { children: label }, label)) }) }),
+      JSX.jsx('tbody', { children: visibleRows.map(row => JSX.jsxs(React.Fragment, { children: [
+        JSX.jsxs('tr', { children: [
+          JSX.jsx('td', { children: row.id }),
+          JSX.jsx('td', { children: JSX.jsx('button', { type: 'button', className: 'admin-link', onClick: () => setExpandedId(expandedId === row.id ? null : row.id), children: row.name || '—' }) }),
+          JSX.jsx('td', { children: row.email || '—' }),
+          JSX.jsx('td', { children: row.phone || '—' }),
+          JSX.jsx('td', { children: inr(row.totalEarningsInr) }),
+          JSX.jsx('td', { children: inr(row.adminCommissionInr) }),
+          JSX.jsx('td', { children: inr(row.netEarningsInr) }),
+          JSX.jsx('td', { children: inr(row.previouslyPaidInr) }),
+          JSX.jsx('td', { children: inr(row.pendingPayoutInr) }),
+          JSX.jsx('td', { children: inr(row.availableBalanceInr) }),
+          JSX.jsx('td', { children: JSX.jsx('span', { className: `chip muted status-${row.payoutStatus.toLowerCase()}`, children: row.payoutStatus }) }),
+          JSX.jsx('td', { children: JSX.jsxs('div', { className: 'admin-row-actions', children: [
+            JSX.jsx('input', { className: 'input', type: 'number', min: '1', max: row.availableBalanceInr, step: '0.01', value: amounts[row.id] ?? row.availableBalanceInr ?? '', onChange: event => setAmounts(old => ({ ...old, [row.id]: event.target.value })), placeholder: 'Custom ₹ amount', 'aria-label': `Payout amount for ${row.name}` }),
+            JSX.jsx('button', { type: 'button', className: 'btn btn-primary', disabled: !enabled || loading || busyId === row.id || Number(row.availableBalanceInr) < 1 || row.payoutStatus === 'Processing' || !row.bank?.accountNumber || !row.bank?.ifsc, onClick: () => void pay(row), children: busyId === row.id ? 'Sending…' : 'Pay available' }),
+            row.payoutStatus === 'Processing' && row.payoutHistory?.some(item => item.gateway === 'razorpayx' && item.status === 'processing' && item.gatewayPayoutId) ? JSX.jsx('button', { type: 'button', className: 'btn btn-soft', disabled: busyId === row.id, onClick: () => void refreshPayout(row), children: busyId === row.id ? 'Checking…' : 'Refresh status' }) : null,
+          ] }) }),
+        ] }, row.id),
+        expandedId === row.id ? JSX.jsx('tr', { children: JSX.jsx('td', { colSpan: 12, children: JSX.jsxs('div', { className: 'ac-panel', children: [
+          JSX.jsxs('p', { children: [JSX.jsx('strong', { children: 'Bank: ' }), `${row.bank?.legalName || '—'} · ${row.bank?.bankName || '—'} · account ${row.bank?.accountNumber ? '•••• ' + String(row.bank.accountNumber).slice(-4) : '—'} · IFSC ${row.bank?.ifsc || '—'}`] }),
+          JSX.jsx('h3', { children: 'Daily earnings and settlement balance' }),
+          row.dailyEarnings?.length ? JSX.jsx('div', { className: 'admin-table-wrap', children: JSX.jsxs('table', { className: 'admin-table', children: [
+            JSX.jsx('thead', { children: JSX.jsxs('tr', { children: ['Date', 'Gross', 'Commission', 'Net', 'Paid', 'Pending', 'Processing', 'Available'].map(label => JSX.jsx('th', { children: label }, label)) }) }),
+            JSX.jsx('tbody', { children: row.dailyEarnings.slice().reverse().map(day => JSX.jsxs('tr', { children: [JSX.jsx('td', { children: day.date }), JSX.jsx('td', { children: inr(day.gross) }), JSX.jsx('td', { children: inr(day.adminCommission) }), JSX.jsx('td', { children: inr(day.total) }), JSX.jsx('td', { children: inr(day.paidFromEarningsInr) }), JSX.jsx('td', { children: inr(day.pendingPayoutInr) }), JSX.jsx('td', { children: inr(day.processingPayoutInr) }), JSX.jsx('td', { children: inr(day.availableBalanceInr) })] }, day.date)) }),
+          ] }) }) : JSX.jsx('p', { className: 'muted', children: 'No daily earnings recorded.' }),
+          JSX.jsx('h3', { children: 'Call transaction history' }),
+          row.callTransactions?.length ? JSX.jsx('div', { className: 'admin-table-wrap', children: JSX.jsxs('table', { className: 'admin-table', children: [
+            JSX.jsx('thead', { children: JSX.jsxs('tr', { children: ['Date', 'Type', 'Activity', 'Gross', 'Commission', 'Female net', 'Usage status'].map(label => JSX.jsx('th', { children: label }, label)) }) }),
+            JSX.jsx('tbody', { children: row.callTransactions.map(item => JSX.jsxs('tr', { children: [
+              JSX.jsx('td', { children: item.at ? new Date(item.at).toLocaleString() : '—' }), JSX.jsx('td', { children: item.kind }), JSX.jsx('td', { children: `${item.label || ''} ${item.detail || ''}` }), JSX.jsx('td', { children: inr(item.gross) }), JSX.jsx('td', { children: inr(item.adminCommission) }), JSX.jsx('td', { children: inr(item.amount) }), JSX.jsx('td', { children: item.status }),
+            ] }, item.id)) }),
+          ] }) }) : JSX.jsx('p', { className: 'muted', children: 'No paid call activity recorded.' }),
+          JSX.jsx('h3', { children: 'Payout transaction history' }),
+          row.payoutHistory?.length ? JSX.jsx('div', { className: 'admin-table-wrap', children: JSX.jsxs('table', { className: 'admin-table', children: [
+            JSX.jsx('thead', { children: JSX.jsxs('tr', { children: ['Date', 'Amount', 'Status', 'Gateway ID', 'UTR / failure'].map(label => JSX.jsx('th', { children: label }, label)) }) }),
+            JSX.jsx('tbody', { children: row.payoutHistory.map(item => JSX.jsxs('tr', { children: [JSX.jsx('td', { children: item.requestedAt ? new Date(item.requestedAt).toLocaleString() : '—' }), JSX.jsx('td', { children: inr(item.amount) }), JSX.jsx('td', { children: item.status }), JSX.jsx('td', { children: item.gatewayPayoutId || '—' }), JSX.jsx('td', { children: item.utr || item.failureReason || '—' })] }, item.id)) }),
+          ] }) }) : JSX.jsx('p', { className: 'muted', children: 'No payouts recorded.' }),
+        ] }) }) }, `${row.id}-details`) : null,
+      ] }, row.id)) }),
+    ] }) }),
+    !loading && visibleRows.length === 0 ? JSX.jsx('div', { className: 'ac-panel', children: JSX.jsx('p', { className: 'muted', children: 'No female users match this search and status.' }) }) : null,
+    JSX.jsx(Pagination, { page, lastPage, total, perPage, disabled: loading,
+      onChange: (nextPage, size) => size === perPage ? load(nextPage, search) : setPerPage(size) }),
+    JSX.jsx('button', { className: 'ix-button', disabled: loading || !visibleRows.length,
+      onClick: () => exportCsv('ixoya-female-earnings-page.csv', ['ID', 'Name', 'Email', 'Available INR', 'Status'],
+        visibleRows.map(row => [row.id, row.name, row.email, row.availableBalanceInr, row.payoutStatus])),
+      children: 'Export page' }),
+  ] });
+}
+
+export { FemaleEarningsPage };

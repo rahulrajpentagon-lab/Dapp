@@ -1,0 +1,38 @@
+/* Soft rose and plum tint over the face blur. */
+.public-mask-oval::after,
+.face-mask-oval::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(255, 91, 155, 0.30) 0%,
+    rgba(190, 76, 145, 0.24) 38%,
+    rgba(108, 55, 116, 0.14) 72%,
+    rgba(255, 218, 232, 0.04) 100%
+  );
+}
+
+.public-mask-drag {
+  z-index: 3;
+}
+
+.mask-overlay::after,
+.mask-overlay.is-server-masked::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 42% 36% at 50% 38%,
+    rgba(255, 91, 155, 0.32) 0%,
+    rgba(190, 76, 145, 0.24) 48%,
+    rgba(108, 55, 116, 0.13) 76%,
+    rgba(255, 218, 232, 0.03) 100%
+  );
+}

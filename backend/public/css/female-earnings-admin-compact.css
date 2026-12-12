@@ -1,0 +1,386 @@
+.female-earnings-dashboard {
+  --fe-gap: 7px;
+  gap: var(--fe-gap);
+  max-width: 1500px;
+  padding-top: 12px;
+  padding-bottom: 24px;
+  font-size: 0.78rem;
+}
+
+.female-earnings-dashboard .ac-page-bar { gap: 7px; margin-bottom: 0; }
+.female-earnings-dashboard .ac-page-bar h1 { font-size: 1.2rem; line-height: 1.25; }
+.female-earnings-dashboard .ac-page-meta { margin-top: 2px; font-size: 0.68rem; line-height: 1.35; }
+.female-earnings-dashboard .admin-filter-row { gap: 6px; align-items: center; }
+.female-earnings-dashboard .female-earnings-filters input[type="search"] { flex: 1 1 240px; min-width: 180px; }
+.female-earnings-dashboard .female-earnings-filters select { flex: 0 1 175px; min-width: 145px; }
+.female-earnings-dashboard .female-earnings-date-filters { gap: 5px; }
+.female-earnings-dashboard .input { min-height: 36px; padding: 7px 9px; border-radius: 9px; font-size: 0.75rem; }
+.female-earnings-dashboard .btn { min-height: 34px; padding: 6px 10px; border-radius: 9px; font-size: 0.73rem; }
+
+.female-earnings-dashboard .female-earnings-kpis {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+.female-earnings-dashboard .ac-mini {
+  min-width: 0;
+  min-height: 62px;
+  align-content: start;
+  gap: 3px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  cursor: default;
+}
+.female-earnings-dashboard .ac-mini span { font-size: 0.56rem; line-height: 1.2; letter-spacing: 0.025em; }
+.female-earnings-dashboard .ac-mini strong { overflow-wrap: anywhere; font-size: 0.88rem; line-height: 1.2; }
+.female-earnings-dashboard .ac-mini small { color: #ffffff82; font-size: 0.57rem; line-height: 1.25; }
+
+.female-earnings-dashboard .ac-panel { min-width: 0; padding: 9px; border-radius: 13px; }
+.female-earnings-dashboard .ac-panel h2 { margin: 0; font-size: 0.95rem; }
+.female-earnings-dashboard .female-earnings-daily-wrap,
+.female-earnings-dashboard .female-earnings-users-wrap {
+  max-width: 100%;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: 10px;
+}
+.female-earnings-dashboard .female-earnings-daily-wrap { max-height: 245px; }
+.female-earnings-dashboard .female-earnings-users-wrap { max-height: min(58vh, 620px); }
+.female-earnings-dashboard .admin-table { font-size: 0.69rem; }
+.female-earnings-dashboard .admin-table th,
+.female-earnings-dashboard .admin-table td { padding: 6px 8px; }
+.female-earnings-dashboard .admin-table th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  font-size: 0.58rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.female-earnings-dashboard .admin-table tbody tr { cursor: default; }
+.female-earnings-dashboard .admin-table .admin-link { font-size: 0.72rem; }
+.female-earnings-dashboard .admin-row-actions { min-width: 0; gap: 4px; }
+.female-earnings-dashboard .admin-row-actions .input { width: 112px; min-width: 0; }
+.female-earnings-dashboard .admin-row-actions .btn { white-space: nowrap; }
+.female-earnings-dashboard .female-earnings-details { padding: 10px; font-size: 0.72rem; }
+.female-earnings-dashboard .female-earnings-details h3 { margin: 10px 0 4px; font-size: 0.78rem; }
+.female-earnings-dashboard .female-earnings-details .admin-table { min-width: 700px; }
+.female-earnings-dashboard .female-earnings-details .admin-table-wrap { border-radius: 9px; }
+
+@media (max-width: 1120px) {
+  .female-earnings-dashboard .female-earnings-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .female-earnings-dashboard { gap: 6px; padding: 8px 8px 18px; }
+  .female-earnings-dashboard .ac-page-bar { align-items: flex-start; }
+  .female-earnings-dashboard .ac-page-bar h1 { font-size: 1rem; }
+  .female-earnings-dashboard .ac-page-meta { font-size: 0.64rem; }
+  .female-earnings-dashboard .female-earnings-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 0.7fr); }
+  .female-earnings-dashboard .female-earnings-filters input[type="search"] { min-width: 0; }
+  .female-earnings-dashboard .female-earnings-filters > span { grid-column: 1 / -1; }
+  .female-earnings-dashboard .female-earnings-date-filters { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); }
+  .female-earnings-dashboard .female-earnings-date-filters .input { width: 100%; min-width: 0; }
+  .female-earnings-dashboard .female-earnings-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .female-earnings-dashboard .ac-mini { min-height: 54px; padding: 6px 7px; }
+  .female-earnings-dashboard .ac-mini strong { font-size: 0.8rem; }
+  .female-earnings-dashboard .ac-mini small { font-size: 0.53rem; }
+  .female-earnings-dashboard .ac-panel { padding: 7px; }
+  .female-earnings-dashboard .female-earnings-daily-wrap { max-height: 210px; }
+  .female-earnings-dashboard .female-earnings-daily-wrap .admin-table { min-width: 930px !important; }
+  .female-earnings-dashboard .female-earnings-users-wrap { max-height: none; overflow: visible !important; border: 0; background: transparent; }
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table { display: block; width: 100%; min-width: 0 !important; }
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > thead { display: none; }
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody { display: grid; gap: 7px; }
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 6px;
+    padding: 5px;
+    border: 1px solid #ffffff1a;
+    border-radius: 11px;
+    background: #160c22e6;
+  }
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 6px;
+    border: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.68rem;
+  }
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td::before {
+    color: #ffffff80;
+    content: attr(data-label);
+    font-size: 0.53rem;
+    font-weight: 750;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(3),
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(4),
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(11) { grid-column: 1 / -1; }
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(12) { grid-column: 1 / -1; }
+  .female-earnings-dashboard .female-earnings-users-wrap .admin-row-actions { flex-direction: row; align-items: center; }
+  .female-earnings-dashboard .female-earnings-users-wrap .admin-row-actions .input { flex: 1 1 110px; width: auto; }
+  .female-earnings-dashboard .female-earnings-users-wrap .admin-row-actions .btn { flex: 0 0 auto; }
+  .female-earnings-dashboard .female-earnings-expanded-row { grid-column: 1 / -1; }
+  .female-earnings-dashboard .female-earnings-expanded-row > td { display: block; padding: 0; border: 0; }
+  .female-earnings-dashboard .female-earnings-expansion-cell::before { display: none; }
+  .female-earnings-dashboard .female-earnings-details .admin-table { min-width: 700px; }
+}
+
+/* Female earnings reference layout */
+.female-earnings-dashboard {
+  max-width: 1660px;
+  gap: 14px;
+  padding-top: 22px;
+  font-size: 0.9rem;
+}
+.female-earnings-dashboard .ac-page-bar h1 { font-size: 1.48rem; }
+.female-earnings-dashboard .ac-page-meta { font-size: 0.84rem; }
+.female-earnings-dashboard .ac-page-bar .btn { min-height: 42px; padding: 8px 16px; font-size: 0.85rem; }
+.female-earnings-dashboard .female-earnings-warning {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid #ffc24740;
+  border-radius: 13px;
+  color: #ffbd3e;
+  background: #493300a8;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.female-earnings-dashboard .female-earnings-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.45fr) minmax(170px, 0.78fr) auto minmax(140px, 0.62fr) auto minmax(140px, 0.62fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.female-earnings-dashboard .female-earnings-filters .input { min-height: 44px; padding: 9px 12px; font-size: 0.86rem; }
+.female-earnings-dashboard .female-earnings-filters .ac-page-meta { white-space: nowrap; }
+.female-earnings-dashboard .female-earnings-period-label,
+.female-earnings-dashboard .female-earnings-period-to { color: #a69cbd; font-size: 0.84rem; }
+.female-earnings-dashboard .female-earnings-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.female-earnings-dashboard .female-earnings-kpis { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.female-earnings-dashboard .ac-mini {
+  min-height: 126px;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid #8a6cff36;
+  border-top: 4px solid #8a6cff;
+  border-radius: 16px;
+  background: #171229;
+}
+.female-earnings-dashboard .ac-mini span { color: #aaa0c4; font-size: 0.75rem; letter-spacing: 0; text-transform: none; }
+.female-earnings-dashboard .ac-mini strong { font-size: 1.36rem; line-height: 1.15; }
+.female-earnings-dashboard .ac-mini small { color: #a59bbc; font-size: 0.75rem; }
+.female-earnings-dashboard .fe-kpi-net { border-color: #a38aff; background: #8767f4; }
+.female-earnings-dashboard .fe-kpi-net span,
+.female-earnings-dashboard .fe-kpi-net strong,
+.female-earnings-dashboard .fe-kpi-net small { color: #fff; }
+.female-earnings-dashboard .fe-kpi-commission { border-top-color: #ffbf43; }
+.female-earnings-dashboard .fe-kpi-pending { border-top-color: #ffbf43; }
+.female-earnings-dashboard .fe-kpi-paid,
+.female-earnings-dashboard .fe-kpi-available,
+.female-earnings-dashboard .fe-kpi-received { border-top-color: #35d6a0; }
+.female-earnings-dashboard .fe-kpi-available strong,
+.female-earnings-dashboard .fe-kpi-received strong { color: #3bd8a2; }
+.female-earnings-dashboard .female-earnings-insights {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(280px, 1fr);
+  gap: 16px;
+}
+.female-earnings-dashboard .female-earnings-insight-card,
+.female-earnings-dashboard .female-earnings-users-panel,
+.female-earnings-dashboard .female-earnings-daily-wrap {
+  min-width: 0;
+  border: 1px solid #8a6cff36;
+  border-radius: 16px;
+  background: #171229;
+}
+.female-earnings-dashboard .female-earnings-insight-card { padding: 18px 20px; }
+.female-earnings-dashboard .female-earnings-insight-card h2,
+.female-earnings-dashboard .female-earnings-users-heading h2 {
+  margin: 0;
+  color: #f2edff;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+.female-earnings-dashboard .female-earnings-insight-card p,
+.female-earnings-dashboard .female-earnings-users-heading p {
+  margin: 4px 0 0;
+  color: #a99fc3;
+  font-size: 0.82rem;
+}
+.female-earnings-dashboard .female-earnings-chart-card { min-height: 260px; }
+.female-earnings-dashboard .female-earnings-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+  height: 170px;
+  margin-top: 18px;
+}
+.female-earnings-dashboard .female-earnings-chart-column {
+  display: grid;
+  grid-template-rows: 22px minmax(0, 1fr) 20px;
+  align-items: end;
+  justify-items: center;
+  gap: 5px;
+  min-width: 0;
+  height: 100%;
+}
+.female-earnings-dashboard .female-earnings-chart-column strong { color: #eee9ff; font-size: 0.73rem; white-space: nowrap; }
+.female-earnings-dashboard .female-earnings-bar-track { display: flex; align-items: end; width: min(64px, 74%); height: 100%; }
+.female-earnings-dashboard .female-earnings-bar { display: block; width: 100%; min-height: 3px; border-radius: 9px 9px 2px 2px; background: linear-gradient(180deg, #a38aff, #6945d5); box-shadow: 0 5px 18px #8566ff30; }
+.female-earnings-dashboard .female-earnings-chart-date { color: #aaa0c4; font-size: 0.72rem; white-space: nowrap; }
+.female-earnings-dashboard .female-earnings-progress-card { display: flex; flex-direction: column; justify-content: center; gap: 13px; }
+.female-earnings-dashboard .female-earnings-progress-label { color: #eee9ff; font-size: 1rem; }
+.female-earnings-dashboard .female-earnings-progress-track { height: 10px; overflow: hidden; border-radius: 99px; background: #241b3b; }
+.female-earnings-dashboard .female-earnings-progress-track span { display: block; height: 100%; border-radius: inherit; background: #8968ff; transition: width 0.25s ease; }
+.female-earnings-dashboard .female-earnings-progress-row { display: flex; justify-content: space-between; gap: 12px; padding-top: 9px; border-top: 1px solid #ffffff16; color: #aaa0c4; font-size: 0.82rem; }
+.female-earnings-dashboard .female-earnings-progress-row strong { color: #eee9ff; }
+.female-earnings-dashboard .female-earnings-progress-row:last-child strong { color: #35d6a0; }
+.female-earnings-dashboard .female-earnings-daily-wrap { max-height: 360px; }
+.female-earnings-dashboard .female-earnings-users-panel { overflow: hidden; padding: 16px 18px 18px; }
+.female-earnings-dashboard .female-earnings-users-heading { margin-bottom: 12px; }
+.female-earnings-dashboard .female-earnings-users-wrap { max-height: 660px; border-radius: 12px; }
+.female-earnings-dashboard .female-earnings-users-wrap .admin-table { min-width: 1120px; }
+.female-earnings-dashboard .female-earnings-users-wrap .admin-table th { font-size: 0.68rem; }
+.female-earnings-dashboard .female-earnings-users-wrap .admin-table td { vertical-align: middle; padding: 10px 12px; }
+.female-earnings-dashboard .female-earnings-users-wrap .admin-table th:first-child,
+.female-earnings-dashboard .female-earnings-users-wrap .admin-table td:first-child { width: 290px; }
+.female-earnings-dashboard .female-earnings-user { display: flex; align-items: center; gap: 10px; min-width: 240px; }
+.female-earnings-dashboard .female-earnings-avatar { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; color: #fff; background: #8968ff; font-size: 0.9rem; font-weight: 800; }
+.female-earnings-dashboard .female-earnings-user-copy { display: grid; gap: 2px; min-width: 0; }
+.female-earnings-dashboard .female-earnings-user-name { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.female-earnings-dashboard .female-earnings-user-name .admin-link { overflow: hidden; color: #f3efff; font-size: 0.84rem; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.female-earnings-dashboard .female-earnings-user-id,
+.female-earnings-dashboard .female-earnings-user-email,
+.female-earnings-dashboard .female-earnings-user-phone { overflow: hidden; color: #a99fc3; font-size: 0.68rem; text-overflow: ellipsis; white-space: nowrap; }
+.female-earnings-dashboard .female-earnings-status { display: inline-flex; width: max-content; align-items: center; padding: 4px 9px; border-radius: 99px; color: #f4c452; background: #f4c4521c; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+.female-earnings-dashboard .female-earnings-status.status-paid { color: #38d5a0; background: #38d5a01b; }
+.female-earnings-dashboard .female-earnings-status.status-processing { color: #80b8ff; background: #80b8ff1b; }
+.female-earnings-dashboard .female-earnings-status.status-failed { color: #ff8495; background: #ff84951b; }
+.female-earnings-dashboard .female-earnings-status.status-no-dues { color: #aca2c5; background: #aca2c51a; }
+.female-earnings-dashboard .female-earnings-transfer { flex-direction: row; align-items: center; gap: 6px; }
+.female-earnings-dashboard .female-earnings-transfer .input { width: 100px; min-height: 38px; }
+.female-earnings-dashboard .female-earnings-transfer .btn { min-width: 62px; min-height: 38px; background: #7959e8; }
+
+@media (max-width: 1180px) {
+  .female-earnings-dashboard .female-earnings-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .female-earnings-dashboard .female-earnings-filters { grid-template-columns: minmax(190px, 1fr) minmax(150px, 0.7fr) auto minmax(130px, 0.65fr) auto minmax(130px, 0.65fr); }
+  .female-earnings-dashboard .female-earnings-filters > .ac-page-meta { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .female-earnings-dashboard .female-earnings-insights { grid-template-columns: 1fr; }
+  .female-earnings-dashboard .female-earnings-progress-card { min-height: 230px; }
+}
+@media (max-width: 720px) {
+  .female-earnings-dashboard { gap: 11px; padding: 12px 10px 22px; }
+  .female-earnings-dashboard .ac-page-bar h1 { font-size: 1.15rem; }
+  .female-earnings-dashboard .ac-page-meta { font-size: 0.74rem; }
+  .female-earnings-dashboard .female-earnings-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 7px; }
+  .female-earnings-dashboard .female-earnings-filters .input { min-width: 0; }
+  .female-earnings-dashboard .female-earnings-period-label,
+  .female-earnings-dashboard .female-earnings-period-to { justify-self: start; }
+  .female-earnings-dashboard .female-earnings-filters > .ac-page-meta { grid-column: 1 / -1; }
+  .female-earnings-dashboard .female-earnings-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .female-earnings-dashboard .ac-mini { min-height: 94px; padding: 11px 12px; }
+  .female-earnings-dashboard .ac-mini strong { font-size: 1.05rem; }
+  .female-earnings-dashboard .ac-mini span,
+  .female-earnings-dashboard .ac-mini small { font-size: 0.66rem; }
+  .female-earnings-dashboard .female-earnings-chart-card,
+  .female-earnings-dashboard .female-earnings-insight-card { padding: 14px; }
+  .female-earnings-dashboard .female-earnings-chart { gap: 6px; height: 145px; }
+  .female-earnings-dashboard .female-earnings-chart-column strong { font-size: 0.59rem; }
+  .female-earnings-dashboard .female-earnings-chart-date { font-size: 0.62rem; }
+  .female-earnings-dashboard .female-earnings-daily-wrap { max-height: 290px; }
+  .female-earnings-dashboard .female-earnings-users-panel { padding: 12px; }
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(1),
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(8),
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(9) { grid-column: 1 / -1; }
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(3),
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(4),
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(11),
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(12) { grid-column: auto; }
+  .female-earnings-dashboard .female-earnings-transfer .input { width: auto; flex: 1 1 100px; }
+}
+
+
+.female-earnings-dashboard .female-earnings-bank-status { display: inline-flex; width: max-content; align-items: center; padding: 4px 9px; border-radius: 99px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+.female-earnings-dashboard .female-earnings-bank-status.bank-complete { color: #38d5a0; background: #38d5a01b; }
+.female-earnings-dashboard .female-earnings-bank-status.bank-incomplete { color: #ffbf43; background: #ffbf431b; }
+@media (max-width: 720px) {
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(8),
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(9),
+  .female-earnings-dashboard .female-earnings-users-wrap > .admin-table > tbody > tr:not(.female-earnings-expanded-row) > td:nth-child(10) { grid-column: 1 / -1; }
+}
+
+.female-earnings-dashboard .ac-mini {
+  min-height: 88px;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+.female-earnings-dashboard .ac-mini span { font-size: 0.68rem; line-height: 1.15; }
+.female-earnings-dashboard .ac-mini strong { font-size: 1.08rem; line-height: 1.1; }
+.female-earnings-dashboard .ac-mini small {
+  overflow: hidden;
+  font-size: 0.64rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .female-earnings-dashboard .ac-mini { min-height: 76px; gap: 4px; padding: 8px 9px; }
+  .female-earnings-dashboard .ac-mini span,
+  .female-earnings-dashboard .ac-mini small { font-size: 0.59rem; }
+  .female-earnings-dashboard .ac-mini strong { font-size: 0.95rem; }
+}
+
+.female-earnings-dashboard .female-earnings-settlement-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.female-earnings-dashboard .female-earnings-settlement-toggle:focus-visible {
+  outline: 2px solid #a38aff;
+  outline-offset: 3px;
+}
+.female-earnings-dashboard .female-earnings-settlement-copy { display: grid; gap: 3px; min-width: 0; }
+.female-earnings-dashboard .female-earnings-settlement-title { color: #f2edff; font-size: 0.95rem; font-weight: 800; }
+.female-earnings-dashboard .female-earnings-settlement-description { color: #a99fc3; font-size: 0.73rem; line-height: 1.35; }
+.female-earnings-dashboard .female-earnings-settlement-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a69cbd;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+.female-earnings-dashboard .female-earnings-settlement-indicator {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid #8a6cff55;
+  border-radius: 50%;
+  color: #f2edff;
+}
+
+@media (max-width: 720px) {
+  .female-earnings-dashboard .female-earnings-settlement-toggle { align-items: flex-start; }
+  .female-earnings-dashboard .female-earnings-settlement-meta { gap: 6px; font-size: 0.62rem; }
+}

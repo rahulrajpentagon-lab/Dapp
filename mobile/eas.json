@@ -1,0 +1,44 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "credentialsSource": "local",
+      "autoIncrement": false,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://ixoya.com/api",
+        "EXPO_PUBLIC_WEB_ORIGIN": "https://ixoya.com"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
+    }
+  },
+  "submit": {
+    "internal": {
+      "android": {
+        "serviceAccountKeyPath": "C:\\Users\\RAHUL\\Downloads\\extended-optics-513902-u4-32ff4d2bd992.json",
+        "track": "internal",
+        "releaseStatus": "completed"
+      }
+    },
+    "production": {
+      "android": {
+        "serviceAccountKeyPath": "C:\\Users\\RAHUL\\Downloads\\extended-optics-513902-u4-32ff4d2bd992.json",
+        "track": "production"
+      }
+    }
+  }
+}

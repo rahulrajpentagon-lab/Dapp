@@ -1,0 +1,67 @@
+.ix-finance {display:grid;gap:14px;min-width:0;color:var(--ix-admin-text,#f5f2fa)}
+.ix-fin-heading,.ix-fin-dialog-head,.ix-fin-trend-head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ix-fin-heading h1,.ix-fin-dialog h2 {margin:0;font-size:clamp(21px,3vw,30px);letter-spacing:-.035em}
+.ix-fin-heading p,.ix-fin-muted,.ix-fin-stack small,.ix-fin-person small {color:var(--ix-admin-muted,#b0a9c3);font-size:12px}
+.ix-fin-heading p,.ix-fin-card p {margin:6px 0 0}
+.ix-fin-tabs,.ix-fin-inline,.ix-fin-pages {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ix-fin-tabs {padding:4px;border:1px solid #373248;border-radius:12px;background:#181624}
+.ix-fin-tabs button,.ix-fin-button {border:1px solid transparent;border-radius:8px;padding:8px 10px;color:inherit;background:transparent;cursor:pointer;font:inherit;font-size:12px;font-weight:650}
+.ix-fin-tabs button[aria-current],.ix-fin-button.primary {background:#673c96;color:white;border-color:#a269ce}
+.ix-fin-button:not(.primary) {border-color:#423852;background:#262037}
+.ix-fin-button:hover,.ix-fin-tabs button:hover {filter:brightness(1.2)}
+.ix-fin-button:disabled {opacity:.45;cursor:default}
+.ix-fin-page button:focus-visible,.ix-finance button:focus-visible,.ix-finance a:focus-visible {outline:2px solid #d7b8ff;outline-offset:2px}
+.ix-fin-filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(147px,1fr));gap:10px;align-items:end;padding:12px;border:1px solid #373248;border-radius:12px;background:#1b1928}
+.ix-fin-field {display:grid;gap:4px;font-size:11px;font-weight:650;color:var(--ix-admin-muted,#b0a9c3);min-width:0}
+.ix-fin-field :is(input,select,textarea) {min-width:0;width:100%;box-sizing:border-box;border:1px solid #463a5b;border-radius:7px;background:#14111f;color:#f5f2fa;padding:7px 8px;font:inherit;font-size:12px;min-height:34px}
+.ix-fin-field textarea {min-height:65px;resize:vertical}
+.ix-fin-filter-actions {grid-column:auto / span 2}
+.ix-fin-exports {justify-content:flex-end}
+.ix-fin-metrics,.ix-fin-rankings,.ix-fin-facts {display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:8px}
+.ix-fin-card,.ix-fin-table-scroll,.ix-fin-empty {min-width:0;padding:12px;border-radius:12px;background:#1b1928;border:1px solid #373248}
+.ix-fin-card h3 {margin:0 0 8px;font-size:14px}
+.ix-fin-metrics article {display:grid;align-content:start;gap:7px;font-size:11px;color:#bdb3cd}
+.ix-fin-metrics strong {color:#faf6ff;font-size:clamp(14px,2vw,21px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ix-fin-trend-head {justify-content:flex-start}
+.ix-fin-trend-head h3 {margin:0 auto 0 0}
+.ix-fin-trend-head label {width:132px}
+.ix-fin-chart {height:130px;display:flex;gap:4px;align-items:stretch;margin:10px 0 8px}
+.ix-fin-chart button {flex:1;position:relative;background:#211a30;min-width:0;border:0;border-radius:4px;cursor:pointer}
+.ix-fin-chart button::after {position:absolute;inset:auto 0 0;height:var(--bar);content:"";background:#9564c4;border-radius:4px}
+.ix-fin-chart button[aria-pressed=true]::after {background:#e0b7ff}
+.ix-fin-chart-detail {font-size:12px;line-height:1.5}
+.ix-fin-sorted,.ix-fin-audits {list-style:none;margin:0;padding:0}
+.ix-fin-sorted li {display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #383247;font-size:12px}
+.ix-fin-link {color:#e1c3ff;text-decoration:underline;text-underline-offset:3px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit}
+.ix-fin-table-scroll {padding:0;overflow-x:auto}
+.ix-fin-table {width:100%;border-collapse:collapse;font-size:12px}
+.ix-fin-table td,.ix-fin-table th {padding:9px 8px;text-align:left;border-bottom:1px solid #363044;vertical-align:middle}
+.ix-fin-table th {background:#241e35;font-size:11px;color:#c6bad7;white-space:nowrap}
+.ix-fin-table tr:last-child td {border-bottom:none}
+.ix-fin-table tbody tr:hover {background:#242034}
+.ix-fin-stack,.ix-fin-person span {display:grid;gap:3px;min-width:0}
+.ix-fin-person {display:flex;align-items:center;gap:7px;color:#f7eefc;cursor:pointer;text-align:left;border:0;background:none;padding:0;font:inherit;min-width:100px}
+.ix-fin-person img,.ix-fin-avatar,.ix-fin-detail-avatar {border-radius:50%;object-fit:cover;flex:none}
+.ix-fin-avatar {display:grid!important;place-items:center;width:28px;height:28px;background:#302044;color:#edcaff}
+.ix-fin-detail-avatar {width:38px;height:38px}
+.ix-fin-person small {overflow-wrap:anywhere}
+.ix-fin-number {font-variant-numeric:tabular-nums;white-space:nowrap}
+.ix-fin-status {display:inline-block;padding:3px 7px;border-radius:999px;background:#342841;color:#e7d5f4;font-size:11px;font-weight:650;white-space:nowrap}
+.ix-fin-status:is([data-status=paid],[data-status=credited],[data-status=active]) {background:#17382e;color:#9aebc1}
+.ix-fin-status:is([data-status=pending],[data-status=credit_pending],[data-status=refund_pending]) {background:#47391f;color:#ffe3a1}
+.ix-fin-status:is([data-status=processing],[data-status=refunded],[data-status=partially_refunded]) {background:#253454;color:#c2d7ff}
+.ix-fin-status:is([data-status=failed],[data-status=cancelled]) {background:#50263a;color:#ffc2d0}
+.ix-fin-pages {justify-content:flex-end;font-size:12px}
+.ix-fin-empty {color:#bdb3cd}
+.ix-fin-error {padding:8px;background:#4b2336;color:#ffd0df;border-radius:8px}
+.ix-fin-dialog {box-sizing:border-box;margin:0 0 0 auto;inset:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(720px,100vw);max-width:100vw;padding:16px;border:1px solid #4a3e60;background:#14111f;color:#faf4ff;overflow:auto}
+.ix-fin-dialog[open] {display:grid;align-content:start;gap:10px}
+.ix-fin-dialog::backdrop {background:rgba(5,3,12,.7)}
+.ix-fin-dialog-head {position:sticky;top:-16px;z-index:1;padding:7px 0;background:#14111f}
+.ix-fin-facts {margin:6px 0;font-size:12px}
+.ix-fin-facts dt {color:#bdb3cd}
+.ix-fin-facts dd {margin:3px 0 0;overflow-wrap:anywhere;font-weight:600}
+.ix-fin-history,.ix-fin-action {display:grid;gap:8px}
+.ix-fin-audits li {margin-top:8px;border-top:1px solid #373248;padding-top:8px;font-size:12px}
+.ix-fin-dialog pre {max-height:190px;overflow:auto;background:#100e18;padding:8px;font-size:11px}
+@media (max-width:620px){.ix-fin-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.ix-fin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ix-fin-table td,.ix-fin-table th{padding:7px 5px}.ix-fin-table th:nth-child(2){min-width:115px}.ix-fin-dialog{padding:10px}.ix-fin-dialog-head{top:-10px}}

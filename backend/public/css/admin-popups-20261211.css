@@ -1,0 +1,405 @@
+/* Admin-managed in-app popup — web host and the admin live preview share these rules. */
+.app-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  background: rgba(6, 2, 10, 0.72);
+  backdrop-filter: blur(6px);
+  animation: app-popup-fade 0.18s ease;
+}
+
+.app-popup-backdrop.app-popup-center {
+  align-items: center;
+}
+
+.app-popup-backdrop.app-popup-banner {
+  align-items: flex-start;
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: rgba(6, 2, 10, 0.45);
+}
+
+@keyframes app-popup-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.app-popup {
+  --popup-bg-fallback: #211620;
+  --popup-title-fallback: #fff5f8;
+  --popup-body-fallback: #c9b6c0;
+  position: relative;
+  width: min(380px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+  padding: 14px 18px 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 180, 205, 0.2);
+  background: var(--popup-bg, var(--popup-bg-fallback));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+  color: var(--popup-body, var(--popup-body-fallback));
+}
+
+.app-popup-size-small {
+  width: min(300px, 100%);
+}
+
+.app-popup-size-large {
+  width: min(460px, 100%);
+}
+
+.app-popup-banner .app-popup {
+  width: min(720px, 100%);
+}
+
+.app-popup-square {
+  border-radius: 4px;
+}
+
+.app-popup-handle {
+  justify-self: center;
+  width: 42px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.app-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--popup-title, var(--popup-title-fallback));
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.app-popup-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.app-popup-size-small .app-popup-image {
+  height: 110px;
+}
+
+.app-popup-size-large .app-popup-image {
+  height: 190px;
+}
+
+.app-popup-square .app-popup-image {
+  border-radius: 2px;
+}
+
+.app-popup-title {
+  margin: 0;
+  padding-right: 30px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--popup-title, var(--popup-title-fallback));
+}
+
+.app-popup-body {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  color: var(--popup-body, var(--popup-body-fallback));
+}
+
+.app-popup-update {
+  display: grid;
+  gap: 6px;
+  color: var(--popup-title, var(--popup-title-fallback));
+}
+
+.app-popup-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.app-popup-btn {
+  --btn-color: #ff8da3;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.app-popup-square .app-popup-btn {
+  border-radius: 6px;
+}
+
+.app-popup-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.app-popup-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.app-popup-btn-primary {
+  background: var(--btn-color);
+  color: var(--btn-fg, #2a0a14);
+}
+
+.app-popup-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+.app-popup-btn-outline {
+  background: transparent;
+  border-color: var(--btn-color);
+  color: var(--btn-color);
+}
+
+.app-popup-btn-danger {
+  background: #d6334a;
+  color: #fff;
+}
+
+.app-popup-btn-link {
+  min-height: 40px;
+  background: transparent;
+  color: var(--btn-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-popup-backdrop {
+    animation: none;
+  }
+}
+.app-popup-btn-custom.app-popup-btn-secondary {
+  background: var(--btn-color);
+  color: var(--btn-fg, #2a0a14);
+}
+
+
+/* Admin popup editor: sectioned form + live phone preview. */
+.ix-popup-editor .ix-popup-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.ix-popup-form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ix-popup-section {
+  margin: 0;
+  padding: 12px 14px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.ix-popup-section > legend {
+  padding: 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ix-button-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  align-items: end;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.ix-button-remove {
+  align-self: end;
+}
+
+.ix-color-field {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ix-color-field input[type='color'] {
+  width: 38px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.ix-color-field .input {
+  min-width: 0;
+}
+
+.ix-toggle-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 10px;
+}
+
+.ix-toggle-row {
+  margin-top: 0;
+}
+
+.ix-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 6px;
+}
+
+.ix-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.ix-targeting-summary {
+  margin: 12px 0 0;
+}
+
+.ix-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Preview column stays visible while scrolling the long form. */
+.ix-popup-aside {
+  position: sticky;
+  top: 12px;
+}
+
+.ix-popup-preview {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.ix-phone {
+  position: relative;
+  width: 300px;
+  height: 560px;
+  padding: 10px;
+  border-radius: 38px;
+  background: #0b0710;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.ix-phone-notch {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 3;
+  width: 84px;
+  height: 18px;
+  border-radius: 12px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.ix-phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #1c1019, #120a10);
+}
+
+.ix-phone-app {
+  display: grid;
+  gap: 12px;
+  padding: 56px 16px 0;
+}
+
+.ix-phone-app span {
+  height: 76px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ix-popup-preview .ix-preview-backdrop {
+  position: absolute;
+  z-index: 2;
+  padding: 10px;
+  backdrop-filter: none;
+  animation: none;
+}
+
+.ix-popup-preview .app-popup {
+  width: 100%;
+  max-height: 100%;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.ix-popup-preview .app-popup.app-popup-size-small {
+  width: 78%;
+}
+
+.ix-popup-preview .app-popup.app-popup-size-medium {
+  width: 92%;
+}
+
+.ix-popup-preview .app-popup.app-popup-size-large,
+.ix-popup-preview .app-popup-banner .app-popup {
+  width: 100%;
+}
+
+.ix-popup-preview .app-popup-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  font-size: 0.9rem;
+}
+
+.ix-preview-note {
+  max-width: 300px;
+  margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .ix-popup-editor .ix-popup-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ix-popup-aside {
+    position: static;
+    order: -1;
+  }
+}

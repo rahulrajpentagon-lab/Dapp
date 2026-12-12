@@ -1,0 +1,17 @@
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Canonicalize the Laravel public-directory prefix so app URLs stay at
+    # the domain root (for example, /public/admin becomes /admin).
+    RewriteCond %{THE_REQUEST} \s/+public(?:/|\s) [NC]
+    RewriteRule ^public/?$ / [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+public/ [NC]
+    RewriteRule ^public/(.*)$ /$1 [R=301,L,NE]
+
+    # Keep the application front controller at the domain root.
+    RewriteRule ^$ public/index.php [L]
+    RewriteRule ^public/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

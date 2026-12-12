@@ -1,0 +1,54 @@
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+    # Allow mic/camera for Agora calls on this origin.
+    Header always set Permissions-Policy "camera=(self), microphone=(self), display-capture=()"
+    # Public marketing pages are indexable; app/admin routes use meta robots + robots.txt.
+    Header always unset X-Robots-Tag
+
+    # App entrypoints and some lazily loaded chunks use stable filenames. Require
+    # revalidation so a browser never combines an old JS chunk with a new entry.
+    <FilesMatch "\.(js|mjs|css|html)$">
+        Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Serve APK so Android Chrome can open the package installer (not a plain save).
+<IfModule mod_mime.c>
+    AddType application/vnd.android.package-archive .apk
+</IfModule>
+<FilesMatch "\.apk$">
+    <IfModule mod_headers.c>
+        Header set Content-Type "application/vnd.android.package-archive"
+        Header set Content-Disposition "inline; filename=\"aurelia.apk\""
+    </IfModule>
+</FilesMatch>
+
